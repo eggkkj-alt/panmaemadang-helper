@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<!-- Copyright (c) 2026 강경준. 판매마당 도우미의 저작권은 강경준에게 있습니다. -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="noindex,nofollow">
+<meta name="author" content="강경준">
+<meta name="copyright" content="Copyright (c) 2026 강경준">
+<link rel="manifest" href="manifest.webmanifest?v=38">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=38">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=38">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="판매마당 도우미">
+<title>판매마당 도우미</title>
+<style>
+:root{--ink:#25252d;--mut:#696976;--line:#e8e4ea;--pri:#7b2bd6;--pri2:#f5edff;--mag:#ff2e98;--ok:#B80064;--warn:#9a5b10;--bg:#faf9fb;--fs:18px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"U+ Sans","LG Smart UI","LG Smart","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:var(--fs);line-height:1.65;color:var(--ink);background:var(--bg);padding-bottom:0}
+body.big{--fs:21px}
+body.xl{--fs:24px}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px}
+/* 긴 주소나 긴 단어가 들어와도 화면이 옆으로 넓어지지 않게 */
+main,.foot{overflow-wrap:break-word}
+.stp>div{min-width:0}
+.cl{grid-template-columns:minmax(0,1fr)}
+.nt>small{min-width:0;max-width:100%}
+.hit .cat{flex:0 1 auto;max-width:55%;min-width:0;overflow-wrap:anywhere}
+/* 좁은 화면(특히 글자를 키웠을 때) 연락처 카드: 설명 글은 위, 전화 버튼은 아래로 쌓기 */
+@media (max-width:480px){.cl .card{flex-wrap:wrap}.cl .card>div{flex:1 1 100%;min-width:0}.cl .card .tel{flex:1 1 100%;width:auto}}
+header{background:linear-gradient(120deg,#1c224c 0%,#6d35dd 72%,#9a39dd 100%);color:#fff;padding:12px 0 14px;position:static;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.hrow{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px}
+.hrow h1{margin:0;font-size:1.12em;flex:1 1 auto;min-width:0;word-break:keep-all}
+.hbtns{display:flex;align-items:center;gap:6px;margin-left:auto;flex:none;flex-wrap:wrap;justify-content:flex-end}
+.ask{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:40px;border:0;background:#fff;color:var(--pri);border-radius:10px;padding:8px 12px;font-size:.8em;font-weight:800;cursor:pointer;font-family:inherit;line-height:1.15;-webkit-tap-highlight-color:transparent}
+.ask:active{background:var(--pri2)}
+.ask:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.ask .ico{flex:none}
+.ask-w{display:flex;flex-direction:column;align-items:flex-start}
+.ask-s{font-size:.72em;font-weight:700;color:#9a5b10}
+.ask-s[hidden]{display:none}
+.ttl{border:0;background:transparent;color:inherit;font:inherit;font-weight:inherit;padding:6px 0;margin:-6px 0;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+.ttl:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:6px}
+.fz{min-height:40px;border:0;background:#fff;color:var(--pri);border-radius:10px;padding:9px 11px;font-size:.8em;font-weight:800;cursor:pointer;font-family:inherit}
+.sbox{position:relative;margin-top:10px}
+.sbox input{width:100%;border:0;border-radius:14px;padding:14px 44px 14px 16px;font-size:1em;font-family:inherit;outline:3px solid transparent;color:var(--ink)}
+.sbox input:focus{outline-color:#9fc3dd}
+.sbox input::-webkit-search-cancel-button,.sbox input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+.sbox button{position:absolute;right:2px;top:50%;transform:translateY(-50%);border:0;background:transparent;font-size:1.2em;color:var(--mut);cursor:pointer;display:none;padding:12px 14px}
+.hint{margin:7px 2px 0;font-size:.8em;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.cp .hint,header.cp .asof{display:none}
+body.xl header .hint{display:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:.88em;font-family:inherit;color:var(--pri);cursor:pointer}
+.chip:active{background:var(--pri2)}
+h2{font-size:1.02em;margin:22px 0 8px;color:var(--pri)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 10px}
+.notice{border-left:5px solid #d9822b;background:#fff9f2}
+.notice.info{border-left-color:var(--pri);background:#fff}
+.nt{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-size:.74em;padding:2px 10px;border-radius:999px;background:#fde9d2;color:var(--warn);font-weight:700}
+.tag.info{background:var(--pri2);color:var(--pri)}
+.nrow{width:100%;text-align:left;border:0;background:transparent;font-family:inherit;font-size:1em;padding:0;color:inherit;cursor:pointer}
+.nrow b{display:block}.nrow small{display:block;color:var(--mut);font-size:.8em}
+.nbody{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:.95em;color:#374151}
+.hit{padding:0}
+.hit>button{width:100%;text-align:left;border:0;background:transparent;font-family:inherit;font-size:1em;color:inherit;padding:14px 16px;display:flex;gap:10px;align-items:center;cursor:pointer;border-radius:16px}
+.hit>button:active{background:var(--pri2)}
+.code{flex:none;min-width:58px;text-align:center;background:var(--pri);color:#fff;border-radius:10px;padding:2px 8px;font-weight:800;font-size:.95em}
+.cat{flex:none;font-size:.72em;padding:2px 9px;border-radius:999px;background:var(--pri2);color:var(--pri);font-weight:700}
+.ht{flex:1;min-width:0;font-weight:700}
+.arr{flex:none;color:var(--mut)}
+mark{background:#fff0a6;padding:0 1px;border-radius:3px}
+.ans{padding:0 16px 16px}
+.greet{font-weight:700;color:var(--pri);margin:0 0 6px}
+ol.st{margin:6px 0 10px;padding-left:1.4em}ol.st li{margin:6px 0}
+.ft{color:#374151;margin:8px 0 12px}
+.stp{display:flex;gap:10px;align-items:flex-start;margin:12px 0 4px}.sn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--pri);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.85em;margin-top:2px}
+.sub{margin:2px 0 0 38px;padding:6px 10px;background:#f3f6f8;border-radius:10px;color:#374151;font-size:.92em}
+.fb{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.btn{border:0;border-radius:12px;padding:12px 16px;font-size:.95em;font-family:inherit;font-weight:700;cursor:pointer}
+a.btn{display:inline-block;text-decoration:none;text-align:center}
+.a2.inapp{border-color:#d9822b;background:#fff9f2}.a2.inapp>b{color:#9a5b10}
+.btn.ok{background:#FFF0F7;color:var(--ok)}
+.btn.no{background:#fff3e2;color:var(--warn)}
+.call{margin-top:12px;border:2px solid var(--pri);border-radius:14px;padding:12px 14px;background:var(--pri2)}
+.call b{font-size:1.05em}.call small{display:block;color:var(--mut);margin:2px 0 8px}
+.tel{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;background:var(--pri);color:#fff;text-decoration:none;border-radius:12px;padding:14px;font-weight:800;font-size:1.05em;white-space:nowrap}.telnum{white-space:nowrap}
+.tel.pc{display:none}.copybtn{display:none;width:100%;margin-top:6px;border:1px solid var(--pri);background:#fff;color:var(--pri);border-radius:12px;padding:10px;font-family:inherit;font-weight:700;cursor:pointer;font-size:.95em}
+
+.thx{margin:8px 0 0;color:var(--ok);font-weight:700}
+.empty{text-align:center;padding:22px 10px;color:var(--mut)}
+.cl{display:grid;gap:8px}
+.cl .card{margin:0;display:flex;gap:10px;align-items:center}.cl .card div{flex:1;min-width:0}.cl small{color:var(--mut);display:block;font-size:.8em}
+.cl a.tel{width:auto;padding:10px 14px;font-size:.9em}
+.okb{font-size:.74em;background:rgba(255,255,255,.18);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.nojs{background:#fde9d2;border:2px solid #e0a15a;color:#7a4410;border-radius:14px;padding:12px 14px;margin:14px 0;font-weight:600;line-height:1.6}
+.foot{margin:20px 0;font-size:.8em;color:var(--mut);text-align:center}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom));z-index:6}
+.bar .in{max-width:720px;margin:0 auto;display:flex;gap:8px}
+.bar a,.bar button{flex:1;text-align:center;border-radius:12px;padding:12px 6px;font-weight:800;font-size:.9em;font-family:inherit;text-decoration:none;border:1px solid var(--pri);color:var(--pri);background:#fff;cursor:pointer}
+.bar a.p{background:var(--pri);color:#fff}
+.asof{margin:4px 0 0;font-size:.9em;opacity:.9}
+.new{display:inline-block;font-size:.66em;font-weight:800;color:#fff;background:#c0392b;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle;letter-spacing:.02em}
+.tiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:8px 0 4px}
+.tile{font-size:1em;border:1px solid var(--line);background:#fff;border-radius:16px;padding:14px 12px;text-align:left;font-family:inherit;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:92px}
+.tile:active{background:var(--pri2)}
+.tile .tc{align-self:flex-start;background:var(--pri);color:#fff;border-radius:10px;padding:1px 10px;font-weight:800;font-size:.85em}
+.tile .tc.ic{background:var(--pri2);color:var(--pri)}
+.tile b{font-size:.95em;line-height:1.4;word-break:keep-all;overflow-wrap:normal}
+.a2{border:2px solid var(--pri);background:#fff;border-radius:16px;padding:14px 16px;margin:14px 0 4px}
+.a2 b{color:var(--pri)}
+.a2 .fb{margin-top:10px}
+.gd{margin:10px 0 0;padding:10px 12px;background:var(--pri2);border-radius:12px}
+.gd h3{margin:0 0 6px;font-size:.98em;color:var(--pri)}
+.gd ol{margin:0;padding-left:1.3em}.gd li{margin:5px 0}
+@media (max-width:360px){.tiles{grid-template-columns:minmax(0,1fr)}}
+.fsp{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;margin:22px 0 4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fsp b{color:var(--pri);font-size:.9em}
+.fsb{display:flex;gap:6px;flex:1 1 100%;flex-wrap:wrap}.fsb button{min-height:44px;flex:1 1 auto;border:1px solid var(--line);background:var(--pri2);color:var(--ink);border-radius:10px;padding:8px 10px;margin:0;font-family:inherit;font-weight:700;cursor:pointer}
+.pre{margin:10px 0 0;padding:10px 14px;background:#fff8e6;border:1px solid #f0d9a8;border-radius:12px}
+.pre b{color:var(--warn)}.pre ul{margin:6px 0 0;padding-left:1.2em}.pre li{margin:4px 0}
+.ph{display:grid;gap:10px;margin:10px 0 6px}
+.ph figure{margin:0}
+.ph button{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in}
+.ph img{display:block;width:100%;height:auto}
+.ph figcaption{font-size:.88em;color:var(--mut);margin:4px 2px 0}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:20;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:12px}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:82vh;object-fit:contain;background:#fff;border-radius:8px}
+.lb button{position:absolute;top:12px;right:12px;border:0;background:#fff;color:var(--ink);border-radius:12px;padding:10px 16px;font-size:1em;font-family:inherit;font-weight:700;cursor:pointer}
+.udot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#c0392b;margin-right:8px;vertical-align:middle;flex:none}
+.bdg{display:inline-block;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#c0392b;color:#fff;font-size:.74em;font-weight:800;line-height:20px;margin-left:6px;text-align:center;vertical-align:middle}
+.unrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 2px 8px;font-size:.92em}
+.unrow b{color:#c0392b}
+.unrow button{font-size:.9em;border:1px solid var(--line);background:#fff;color:var(--pri);border-radius:10px;padding:8px 12px;font-family:inherit;font-weight:700;cursor:pointer}
+.card.unr{box-shadow:0 0 0 2px rgba(214,69,69,.35)}
+.note{margin:2px 2px 10px;padding:8px 12px;background:var(--pri2);border-radius:10px;font-size:.92em;color:var(--pri)}
+.go{margin:10px 0 6px}.go.in{margin-left:38px}.go .btn{max-width:100%;text-align:left;line-height:1.4}
+.btn.bk{background:#fff;border:1px solid var(--line);color:var(--pri)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:8px 0 4px}
+.catb{border:1px solid var(--line);background:#fff;border-radius:16px;padding:14px 12px;text-align:left;font-family:inherit;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:4px;min-height:64px;line-height:1.35}
+.catb b{font-size:.98em;overflow-wrap:anywhere}.catb small{color:var(--mut);font-size:.82em}
+/* v21 unified design system */
+:root{--r-card:18px;--r-control:13px;--r-pill:999px;--shadow-card:0 5px 18px rgba(54,35,72,.055);--surface-v21:#fff;--surface-soft-v21:#fbf8fd;--stroke-v21:#e9e2ed;--purple-v21:#6d35dd;--purple-dark-v21:#5323aa;--magenta-v21:#e6007e}
+html,body,button,input,textarea,select{font-family:"U+ Sans","LG Smart UI","LG Smart","Segoe UI","Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+body{background:#f8f7fa}
+main{padding-top:12px}
+/* one radius, one surface, one shadow language */
+.hero21,.card,.fsp,.step,.call,.callscript,.a2,.gd,.pre,.scanner-start,.scanner-start>button,.quickbtn,.catb,.dv,.hit,.tiles>button{border-radius:var(--r-card)}
+.card,.fsp,.step,.call,.callscript,.a2,.gd,.quickbtn,.catb,.dv,.hit{border-color:var(--stroke-v21);box-shadow:var(--shadow-card)}
+.hero21{border-color:var(--stroke-v21);box-shadow:var(--shadow-card);background:linear-gradient(145deg,#fff 0%,#fcf9ff 100%)}
+/* buttons and search controls */
+.ask,.fz,.btn,.fsb button,.flowchoice button,.sym button,.sbox input,.sbox button,.lb button{border-radius:var(--r-control)}
+.btn,.fsb button,.flowchoice button,.sym button{min-height:44px}
+/* category and quick cards */
+.quick-grid,.cgrid{gap:10px}.quickbtn,.catb{padding:14px;background:var(--surface-v21)}
+.quickbtn span,.catb b{color:var(--purple-dark-v21)}
+/* content cards: quiet neutrals, magenta only for actions */
+.card,.step,.call,.callscript,.fsp{background:var(--surface-v21)}
+.gd,.a2{background:var(--surface-soft-v21)}
+/* photos belong to same card family */
+.ph{gap:12px}.ph button{border-color:var(--stroke-v21);border-radius:var(--r-card);box-shadow:var(--shadow-card)}.ph img{border-radius:var(--r-card)}
+/* progress follows purple brand family */
+.progbar,.flowbar{background:#eee9f3}.progbar>span,.flowbar>span{background:linear-gradient(90deg,var(--purple-v21),#9a39dd)}
+.flowstep.active .num{background:var(--purple-dark-v21)}
+/* reserve magenta for primary/support actions */
+.new,.udot,.bdg{background:var(--magenta-v21)}
+.tel,.flowchoice button[data-act],.flowchoice.next-actions button,.flowchoice.final-choice button:last-child{background:var(--magenta-v21);border-color:var(--magenta-v21)}
+/* consistent spacing rhythm */
+.card,.step,.a2,.gd,.pre,.fsp,.call,.callscript{margin-top:12px;margin-bottom:12px}
+@media(max-width:480px){.wrap{padding-left:12px;padding-right:12px}.hero21,.card,.fsp,.scanner-start{border-radius:16px}.quickbtn,.catb{border-radius:15px}.card,.step,.a2,.gd,.pre,.fsp,.call,.callscript{margin-top:10px;margin-bottom:10px}}
+
+.compact-hero21{padding:15px 20px}.compact-hero21 .brand21{margin-bottom:3px}.compact-hero21 p{font-size:.88em}
+/* v21 compact initial font control */
+.fsp{margin-top:14px;padding:11px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px}.fsp>div:first-child,.fsp>p{margin:0;white-space:nowrap}.fsp .fsb{display:flex;gap:6px;margin:0}.fsp .fsb button{min-height:38px;padding:7px 13px;border-radius:11px;font-size:.84em}
+@media(max-width:480px){.fsp{padding:10px 11px;gap:8px}.fsp .fsb button{min-height:36px;padding:7px 11px}.fsp>div:first-child,.fsp>p{font-size:.82em}}
+/* v21 primary navigation emphasis */
+.guide-primary21{margin-top:28px;padding:20px;border:1px solid #ebe3f1;border-radius:20px;background:linear-gradient(145deg,#fff 0%,#fbf7ff 100%);box-shadow:0 8px 25px rgba(65,38,83,.055)}.guide-primary21 .section-head21{margin-bottom:14px}.guide-primary21 .section-head21 p{color:var(--magenta-v21)}.guide-primary21 .section-head21 h2{font-size:1.22em}.guide-primary21 .guide-grid21{grid-template-columns:repeat(3,1fr);gap:10px}.guide-primary21 .guide-grid21 button{min-height:104px;display:flex;align-items:center;gap:12px;padding:16px 38px 16px 14px;border-color:#e7dbea;background:#fff;box-shadow:0 3px 12px rgba(61,38,79,.035)}.guide-primary21 .guide-grid21 button:hover{transform:translateY(-1px);border-color:#cbb4e1;background:#fefbff}.guide-primary21 .guide-grid21 button>span:nth-child(2){min-width:0}.guide-primary21 .guide-grid21 b{font-size:.98em;color:#311943}.guide-primary21 .guide-grid21 small{font-size:.75em}.guide-icon21{flex:0 0 38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#f5eafd;color:#6d35dd;font-size:.6em;font-weight:900;letter-spacing:-.02em}.guide-primary21 .guide-grid21 button:nth-child(4),.guide-primary21 .guide-grid21 button:nth-child(5){min-height:90px}@media(max-width:720px){.guide-primary21{padding:16px}.guide-primary21 .guide-grid21{grid-template-columns:1fr 1fr}.guide-primary21 .guide-grid21 button{min-height:92px}}@media(max-width:450px){.guide-primary21 .guide-grid21{grid-template-columns:1fr}.guide-primary21 .guide-grid21 button{min-height:76px}}
+/* legacy category navigation is intentionally removed from v21 home; search remains available */
+
+/* v21 home task navigation */
+.scanner-choices b{white-space:nowrap;font-size:.93em}.scanner-choices small{white-space:nowrap;font-size:.73em}.scanner-choices>button{min-width:0}.scanner-choices>button span{min-width:0}
+.guide21{margin-top:24px}.guide-grid21{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.guide-grid21 button{position:relative;min-height:82px;text-align:left;padding:14px 34px 14px 15px;border:1px solid var(--stroke-v21);border-radius:16px;background:#fff;color:var(--ink);font:inherit;cursor:pointer;box-shadow:none}.guide-grid21 button:hover{background:#fcf9ff;border-color:#d7c8e4}.guide-grid21 b{display:block;font-size:.9em;color:#3b2850}.guide-grid21 small{display:block;margin-top:5px;color:#81768a;font-size:.72em;line-height:1.35}.guide-grid21 strong{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#9f82bd;font-size:1.15em}
+@media(max-width:720px){.scanner-choices b,.scanner-choices small{white-space:normal}.guide-grid21{grid-template-columns:1fr}.guide-grid21 button{min-height:66px}}
+
+/* v21 home cleanup */
+.scanner-start{padding:16px;background:linear-gradient(145deg,#fff 0%,#fcf9ff 100%);border:1px solid var(--stroke-v21);box-shadow:var(--shadow-card)}
+.scanner-start>p{margin:0 2px 10px;font-size:.84em;font-weight:800;color:#65566f}.scanner-choices{display:grid;grid-template-columns:1fr 1fr;gap:9px}.scanner-choices>button{width:100%;min-height:86px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;border:1px solid #efc4da;background:linear-gradient(135deg,#fff4f9,#fcf5ff);border-radius:16px;padding:15px 16px;color:var(--ink);font:inherit;cursor:pointer}.scanner-choices>button:hover{border-color:#df94bb;background:#fff0f7}.scanner-choices b{display:block;font-size:.98em}.scanner-choices small{display:block;margin-top:4px;color:#725b6b;font-size:.77em;font-weight:600}.scanner-choices strong{color:var(--magenta-v21);font-size:1.25em}.docl{display:none}
+.section21{margin-top:24px}.section-head21{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:0 2px 10px}.section-head21 p{margin:0 0 2px;color:#8e799e;font-size:.72em;font-weight:900}.section-head21 h2{margin:0;font-size:1.08em}.section-head21>small{color:#998da1;font-size:.74em}.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.quickbtn{min-height:64px;padding:12px 14px;display:flex;align-items:center;justify-content:flex-start;gap:9px;border:1px solid var(--stroke-v21);background:#fff;box-shadow:none}.quickbtn span{min-width:34px;color:var(--magenta-v21);font-size:.86em}.quickbtn b{font-size:.88em;font-weight:800}.quickbtn:hover{background:#fcf9ff;border-color:#d7c8e4}.categories21{margin-top:25px}.categories21 .cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.categories21 .catb{min-height:62px;padding:12px 14px;border:1px solid var(--stroke-v21);box-shadow:none;background:#fff}.categories21 .catb span:first-child{display:flex;flex-direction:column;gap:3px;text-align:left}.categories21 .catb b{font-size:.88em}.categories21 .catb small{font-size:.72em;color:#908798}.categories21 .arr{color:#9f82bd}
+@media(max-width:640px){.scanner-choices{grid-template-columns:1fr}.quick-grid{grid-template-columns:1fr 1fr}.categories21 .cgrid{grid-template-columns:1fr 1fr}.section-head21>small{display:none}}
+@media(max-width:380px){.quick-grid,.categories21 .cgrid{grid-template-columns:1fr}}
+
+/* v21 scanner flow polish */
+.scanner-start{margin:20px -4px 8px;padding:15px 14px 13px;border-radius:20px;background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(251,246,255,.68));box-shadow:0 8px 28px rgba(65,38,83,.06)}
+.scanner-start>p{margin:0 4px 10px;color:#554a5d;font-size:.86em}
+.scanner-start>button{min-height:82px;border:1px solid #f2c8dc;border-radius:18px;background:linear-gradient(135deg,#fff4f9 0%,#fbf5ff 100%);padding:16px 18px;box-shadow:0 5px 15px rgba(184,0,100,.045)}
+.scanner-start>button:hover{border-color:#e7a9ca;background:linear-gradient(135deg,#fff0f7,#f8efff)}
+.docl{margin:9px 4px 0;padding:0}.docl button{min-height:auto;border:0;border-top:1px solid #ebe3ee;border-radius:0;background:transparent;padding:12px 5px 4px;color:#a30060;font-size:.87em;box-shadow:none}.docl button:hover{background:transparent;color:#7d164f;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:480px){.scanner-start{margin-left:0;margin-right:0;padding:13px 12px}.scanner-start>button{padding:15px 14px;border-radius:16px}}
+
+/* v21 visual refresh */
+.hero21{margin:18px 0 14px;background:#fff;border:1px solid #eee8f2;border-radius:22px;padding:20px;box-shadow:0 8px 25px rgba(58,35,81,.07);position:relative;overflow:hidden}.hero21:after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;right:-65px;top:-70px;background:rgba(255,46,152,.10)}.brand21{color:var(--mag);font-size:.82em;font-weight:900;letter-spacing:.02em;margin-bottom:5px}.hero21 h2{font-size:1.42em;margin:0 0 4px;color:#2b1745}.hero21 p{margin:0;color:var(--mut);font-size:.92em}.hero21 .mini{display:flex;gap:6px;flex-wrap:wrap;margin-top:13px}.hero21 .mini button{border:1px solid #eadcf8;background:#fbf7ff;color:#5323aa;border-radius:999px;padding:7px 11px;font:inherit;font-size:.78em;font-weight:800;cursor:pointer}.section21{margin-top:18px}.section21 .eyebrow{font-size:.76em;color:#8b779c;font-weight:800;margin:0 0 2px}.section21 h2{margin:0 0 10px}.quick-grid{gap:10px}.quickbtn{background:#fff;border:1px solid #eee7f3;border-radius:17px;box-shadow:0 4px 13px rgba(64,36,90,.045);padding:14px}.quickbtn span{color:#7b2bd6}.scanner-start{border:0;background:linear-gradient(135deg,#fff 0%,#fbf5ff 100%);box-shadow:0 5px 17px rgba(70,38,100,.055)}.cgrid{gap:11px}.catb{border-color:#eee7f3;box-shadow:0 3px 10px rgba(64,36,90,.035)}.catb:hover,.quickbtn:hover{border-color:#cdb5eb;background:#fdfaff}@media(max-width:480px){.hero21{padding:17px 16px;border-radius:18px}.hero21 h2{font-size:1.25em}.hero21 .mini{gap:5px}.hero21 .mini button{font-size:.73em;padding:7px 9px}}
+.catb:active{background:var(--pri2)}
+.h2r{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lnk{border:0;background:transparent;color:var(--pri);font-family:inherit;font-weight:700;font-size:.85em;padding:10px 6px;cursor:pointer}
+@media (max-width:340px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.shr{margin:10px 0 0}.shr .btn{background:#fff;border:1px solid var(--line);color:var(--pri);font-size:.92em}
+.sample{background:#fff7e0;border:1px dashed #d9b64b;color:#6b5314;font-size:.78em;padding:6px 10px;border-radius:10px;margin:10px 0}
+@media (prefers-reduced-motion:no-preference){.ans{animation:fd .18s ease}@keyframes fd{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}}
+
+.bar{display:none!important}.phase{font-size:1em;color:var(--pri);margin:16px 0 6px;padding-top:10px;border-top:1px solid var(--line)}.phase:first-child{margin-top:4px;border-top:0;padding-top:0}.tile.feature{grid-column:1/-1;min-height:auto;flex-direction:row;align-items:center}.tile.feature b{font-size:1em}
+.flow{border:2px solid #E2E2E6;background:#FFFFFF}.flow h3{margin:0 0 8px;color:var(--pri);font-size:1em}.flowstep{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.flowstep:first-of-type{border-top:0}.flowstep.done{color:var(--ok)}.flowstep .num{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--pri);color:#fff;font-weight:800;flex:none}.flowstep.done .num{background:var(--ok)}.flowstep>div{flex:1;min-width:0}.flowstep p{margin:0 0 8px}.flowchoice{display:flex;gap:8px;flex-wrap:wrap}.flowchoice button,.sym button{border:1px solid var(--pri);background:#fff;color:var(--pri);border-radius:12px;padding:10px 12px;font:inherit;font-size:.9em;font-weight:700;cursor:pointer}.flowchoice button.sel,.sym button.sel{background:var(--pri);color:#fff}.callscript{border:2px solid #d9822b;background:#fff9f2;border-radius:14px;padding:14px;margin:12px 0}.callscript b{display:block;color:#8a4d08;margin-bottom:6px}.callscript p{margin:0;font-weight:700}.sym{border:2px solid var(--pri);background:#FFFFFF}.sym h3{margin:0 0 4px;color:var(--pri)}.symgroup{margin-top:14px}.symgroup>strong{display:block;margin-bottom:6px}.symopts{display:flex;gap:8px;flex-wrap:wrap}.mode-note{background:#eef5fa;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:.9em}.updatebar{display:none;background:#fff3cd;color:#5f4600;border-bottom:1px solid #e6c96c}.updatebar.show{display:block}.updatebar .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:9px;padding-bottom:9px}.updatebar button{border:0;border-radius:10px;background:#6b5200;color:#fff;padding:8px 12px;font:inherit;font-weight:800;cursor:pointer}.metafoot{background:#e8edef;border-radius:14px;padding:12px 14px;margin:18px 0;text-align:left}.metafoot p{margin:2px 0}.topinstall{display:inline-flex}
+@media(max-width:430px){.ask,.fz{padding:8px 9px}.ask .ico{display:none}.hrow{align-items:flex-start}.hrow h1{flex-basis:100%}.hbtns{margin-left:0;width:100%;justify-content:flex-start}.tile{min-height:84px}}
+
+/* 검색 중심의 차분한 안내형 UI · 모바일 권장사항 반영 */
+:root{--ink:#242424;--mut:#66666D;--line:#E2E2E6;--pri:#B80064;--pri2:#FFF0F7;--ok:#B80064;--warn:#9a521f;--bg:#F7F7F8}
+body{background:var(--bg);line-height:1.58}.wrap{max-width:760px;padding-left:16px;padding-right:16px}
+header{background:#FFFFFF;color:var(--ink);padding:15px 0 18px;border-bottom:1px solid var(--line);box-shadow:none}.hrow{gap:10px 12px}.hrow h1{font-size:1.18em}.ttl{color:var(--pri)}.ttl:focus-visible{outline-color:var(--pri)}
+.hbtns{gap:7px}.ask,.fz{min-width:44px;min-height:44px;border:1px solid #D4D4D8;background:#fff;color:var(--pri);border-radius:10px;padding:9px 12px;box-shadow:none}.ask:active,.fz:active{background:var(--pri2)}.ask:focus-visible,.fz:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.sbox{display:flex;align-items:stretch;gap:8px;margin-top:14px}.sfield{position:relative;flex:1;min-width:0}.sbox input{height:56px;border:2px solid #CFCFD4;border-radius:12px;padding:13px 46px 13px 15px;outline:0;background:#fff;box-shadow:none}.sbox input:focus{border-color:var(--pri);outline:3px solid rgba(230,0,126,.12)}
+.sbox #qx{position:absolute;right:2px;top:50%;transform:translateY(-50%);border:0;background:transparent;font-size:1.1em;color:var(--mut);cursor:pointer;display:none;padding:11px 13px}.sbox .qgo{position:static;right:auto;top:auto;transform:none;display:block;flex:none;min-width:76px;border:1px solid var(--pri);border-radius:12px;background:var(--pri);color:#fff;padding:0 15px;font:inherit;font-weight:800;cursor:pointer;box-shadow:none}.hint{color:var(--mut);opacity:1;margin-top:7px}
+h2{font-size:1.05em;margin:27px 0 10px;color:#333338}.card{border:1px solid var(--line);border-radius:12px;padding:15px 16px;box-shadow:none}.hit>button{border-radius:12px}
+.scanner-start{margin:22px 0 4px}.scanner-start>p{margin:0 0 8px;color:var(--mut);font-size:.85em;font-weight:700}.scanner-start>button{width:100%;min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;border:1px solid var(--pri);border-radius:13px;background:var(--pri);color:#fff;padding:16px 17px;font:inherit;cursor:pointer;box-shadow:none}.scanner-start span{display:block;min-width:0}.scanner-start b{display:block;font-size:1.08em;line-height:1.35}.scanner-start small{display:block;margin-top:4px;color:#69535F;font-size:.76em;font-weight:600;word-break:keep-all}.scanner-start strong{flex:none;font-size:.8em;white-space:nowrap}
+.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.quickbtn{min-height:52px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);padding:10px 12px;text-align:left;font:inherit;cursor:pointer}.quickbtn:active{background:var(--pri2)}.quickbtn span{flex:none;color:var(--pri);font-size:.82em;font-weight:800}.quickbtn b{font-size:.86em;line-height:1.3;word-break:keep-all}
+.cgrid{display:flex;flex-direction:column;gap:0;margin:8px 0 4px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}.catb{width:100%;min-height:58px;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 15px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px}.catb:last-child{border-bottom:0}.catb>span:first-child{display:flex;align-items:baseline;gap:8px;min-width:0}.catb b{font-size:.96em}.catb small{font-size:.72em;color:#707078}.catb .arr{font-size:1.45em;color:#707078}
+.recentlist .card{margin-bottom:6px;background:transparent}.recentlist .hit>button{padding:11px 13px}.recentlist .code{min-width:50px}.recentlist .ht{font-size:.9em}.code{background:var(--pri);border-radius:8px}.cat,.tag.info{background:var(--pri2);color:var(--pri)}
+.ans{padding:2px 16px 16px}.greet{margin:4px 0 12px;padding-bottom:9px;border-bottom:1px solid var(--line);font-size:1.03em;color:var(--pri)}.phase{color:var(--pri)}.sub{background:#F5F5F7}.btn{border-radius:10px}.btn.no{background:var(--pri);color:#fff}.btn.ok{background:#fff;border:1px solid #D6D6DA;color:var(--ok)}
+.flow{border:1px solid var(--line);background:#fff}.flow h3{margin-bottom:3px}.flowstep{padding:14px 0}.flowstep.current{margin:8px -4px 0;padding:14px 10px;border:1px solid #D6D6DA;border-radius:11px;background:#FFF9FC}.flowstep .num{background:var(--pri)}.flowstep.done{color:#66666D}.flowstep.done .num{background:var(--ok)}.flowchoice button,.sym button{border-radius:10px}.flowchoice.next-actions button:first-child{border-color:#B80064;color:var(--ok)}.flowchoice.next-actions button:last-child{background:var(--pri);color:#fff}.last-step{margin:20px 0 8px!important;padding-top:16px;border-top:1px solid var(--line);color:#333338!important}
+.ref-title{margin:17px 0 7px;color:#4A4A50;font-size:.92em}.ph{margin-top:0}.ph button{border-radius:10px}.call{border:2px solid #E2E2E6;background:#FFFFFF;border-radius:12px}.tel{background:#B80064;border-radius:10px}.callscript{border:1px solid #E2E2E6;border-radius:12px;box-shadow:none}.metafoot{background:#F0F0F2;border-radius:11px}.foot{line-height:1.5}.tiles,.tile{box-shadow:none}
+@media(max-width:430px){.hrow{align-items:flex-start;flex-wrap:wrap}.hrow h1{flex-basis:100%}.hbtns{width:100%;margin-left:0;justify-content:flex-start}.ask,.fz{padding:8px 10px}.sbox .qgo{min-width:68px;padding:0 12px}.scanner-start>button{align-items:flex-start}.scanner-start strong{padding-top:2px}}
+@media(max-width:350px){.quick-grid,body.xl .quick-grid{grid-template-columns:minmax(0,1fr)}body.xl .scanner-start>button{min-height:108px;flex-wrap:wrap}.sbox{gap:6px}.sbox .qgo{min-width:62px;padding:0 9px}.hbtns{gap:4px}.ask,.fz{padding:8px 7px;font-size:.75em}}
+body.xl .quick-grid{grid-template-columns:minmax(0,1fr)}
+
+/* 모바일 터치·아주 큰 글씨 보완 */
+.unrow button,.lnk{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:350px){
+ body.xl .hit>button{display:grid;grid-template-columns:minmax(0,1fr) 14px;grid-template-areas:"badge arrow" "title arrow";gap:5px 7px;align-items:start}
+ body.xl .hit .code,body.xl .hit .cat{grid-area:badge;justify-self:start;min-width:0;max-width:100%}
+ body.xl .hit .ht{grid-area:title;width:100%;line-height:1.42}
+ body.xl .hit .arr{grid-area:arrow;width:14px;text-align:center;align-self:center;font-size:.82em}
+ body.xl .tel{font-size:.96em;padding-left:9px;padding-right:9px;gap:4px}
+ body.xl .telnum{font-size:.88em;letter-spacing:-.02em}
+ .fsp{align-items:flex-start}.fsb{width:100%}
+}
+
+
+/* v6.10.3 색상 역할 통합 — 중립 화면 · 마젠타 행동 · 초록은 실제 해결 성공만 · 주황은 실제 주의만 */
+:root{
+ --ink:#242424;--ink-sub:#44444A;--mut:#66666D;--line:#E2E2E6;--line-strong:#CFCFD4;
+ --surface:#FFFFFF;--surface-subtle:#F5F5F7;--bg:#F7F7F8;
+ --brand:#E6007E;--brand-strong:#B80064;--brand-pressed:#9F0057;--brand-soft:#FFF0F7;
+ --success:#1D6F4C;--success-soft:#EAF7F0;--success-line:#9BCDB5;
+ --warning:#8C4A10;--warning-soft:#FFF6EC;--warning-line:#E4B985;
+ --pri:var(--brand-strong);--pri2:var(--brand-soft);--ok:var(--brand-strong);--warn:var(--warning)
+}
+body{background:var(--bg);color:var(--ink)}
+header{background:var(--surface);color:var(--ink);border-bottom:1px solid var(--line);box-shadow:none}
+.hrow h1{display:flex;align-items:center;gap:9px}
+.hrow h1::before{content:"";width:6px;height:24px;border-radius:999px;background:var(--brand);flex:none}
+.ttl{color:var(--ink)}
+.ttl:focus-visible{outline-color:var(--brand)}
+.ask,.fz{border-color:#D4D4D8;background:var(--surface);color:#3D3D42}
+.ask:active,.fz:active{background:var(--brand-soft)}
+.ask:focus-visible,.fz:focus-visible{outline-color:var(--brand)}
+.ask-s{color:var(--warning)}
+.sbox input{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink)}
+.sbox input:focus{border-color:var(--brand);outline:3px solid rgba(230,0,126,.12)}
+.sbox .qgo{border-color:var(--brand-strong);background:var(--brand-strong);color:#fff}
+.sbox .qgo:active{background:var(--brand-pressed)}
+.hint{color:var(--mut)}
+h2{color:#333338}
+.card,.tile,.quickbtn,.catb{background:var(--surface);border-color:var(--line)}
+.code,.tile .tc{background:var(--brand-strong);color:#fff}
+.tile .tc.ic{background:var(--brand-soft);color:var(--brand-strong)}
+.cat,.tag.info{background:#F1F1F3;color:#4A4A50}
+.quickbtn span,.greet,.phase,.lnk{color:var(--brand-strong)}
+.quickbtn:active,.catb:active,.tile:active,.hit>button:active{background:#FFF8FC}
+.chip{border-color:var(--line);color:#44444A;background:var(--surface)}
+.chip:active{background:var(--surface-subtle)}
+.scanner-start>button{border:1px solid #F1CADE;background:var(--brand-soft);color:var(--ink)}
+.scanner-start small{color:#69535F}
+.scanner-start strong{color:var(--brand-strong);background:var(--surface);border:1px solid #EFC3D9;border-radius:999px;padding:6px 10px}
+.cgrid{border-color:var(--line);background:var(--surface)}
+.catb{border-bottom-color:#ECECF0}
+.catb small,.catb .arr{color:#707078}
+.recentlist .card{background:var(--surface);border-color:var(--line)}
+.ft,.nbody{color:var(--ink-sub)}
+mark{background:#FFE3F1;color:var(--ink);padding:0 1px;border-radius:3px}
+.note,.gd,.mode-note,.sub,.pre,.sample{background:var(--surface-subtle);color:var(--ink-sub);border-color:var(--line)}
+.pre b{color:var(--ink-sub)}
+.a2,.fsp,.flow,.sym{border-color:var(--line);background:var(--surface)}
+.a2 b,.fsp b,.flow h3,.sym h3{color:#3D3D42}
+.fsb button{border-color:var(--line);background:var(--surface);color:var(--ink)}
+.fsb button:active{border-color:#EFC3D9;background:var(--brand-soft)}
+.btn{min-height:44px}
+.btn.primary{border:1px solid var(--brand-strong);background:var(--brand-strong);color:#fff}
+.btn.primary:active{background:var(--brand-pressed)}
+.btn.nav{border:1px solid #D6D6DA;background:var(--surface);color:var(--brand-strong)}
+.btn.nav:active{border-color:#EFC3D9;background:var(--brand-soft)}
+.btn.secondary,.btn.bk,.shr .btn{border:1px solid #D6D6DA;background:var(--surface);color:#4A4A50}
+.btn.success{border:1px solid var(--success);background:var(--surface);color:var(--success)}
+.btn.success:active{background:var(--success-soft)}
+.flow{border:1px solid var(--line);background:var(--surface)}
+.flowstep .num{background:var(--brand-strong);color:#fff}
+.flowstep.current{border:1px solid var(--line);border-left:4px solid var(--brand);background:#FFF9FC}
+.flowstep.done{color:var(--mut)}
+.flowstep.done .num{background:#F0F0F2;border:1px solid var(--line-strong);color:#4A4A50}
+.flowchoice button,.sym button{border:1px solid #D6D6DA;background:var(--surface);color:#44444A}
+.flowchoice button[data-go]{color:var(--brand-strong)}
+.flowchoice button[data-act],.flowchoice.next-actions button{border-color:var(--brand-strong);background:var(--brand-strong);color:#fff}
+.flowchoice button.sel,.sym button.sel{border-color:var(--brand-strong);background:var(--brand-strong);color:#fff}
+.flowchoice.final-choice button:first-child{border-color:var(--success);background:var(--surface);color:var(--success)}
+.flowchoice.final-choice button:first-child:active{background:var(--success-soft)}
+.flowchoice.final-choice button:last-child{border-color:var(--brand-strong);background:var(--brand-strong);color:#fff}
+.thx{color:var(--success)}
+.call{border:1px solid var(--line);background:var(--surface)}
+.tel{background:var(--brand-strong);color:#fff}
+.tel:active{background:var(--brand-pressed)}
+.callscript{border:1px solid var(--line);background:var(--surface-subtle)}
+.callscript b{color:var(--ink-sub)}
+.last-step{color:#333338!important}
+.notice{border-left-color:#D9822B;background:var(--warning-soft)}
+.notice .tag{background:#FDE9D2;color:var(--warning)}
+.notice.info{border-left-color:#C8C8CE;background:var(--surface)}
+.notice.info .tag{background:#F1F1F3;color:#4A4A50}
+.a2.inapp{border-color:var(--warning-line);background:var(--warning-soft)}
+.a2.inapp>b{color:var(--warning)}
+.nojs{background:var(--warning-soft);border-color:var(--warning-line);color:#73400F}
+.new,.udot,.bdg{background:var(--brand-strong)}
+.unrow b{color:var(--brand-strong)}
+.card.unr{box-shadow:0 0 0 2px rgba(230,0,126,.18)}
+.metafoot{background:#F0F0F2;color:var(--ink-sub)}
+.updatebar{background:var(--brand-soft);color:var(--ink);border-bottom-color:#EFC3D9}
+.updatebar button{background:var(--brand-strong);color:#fff}
+.unrow button{color:var(--brand-strong)}
+.copybtn,.bar a,.bar button{border-color:var(--brand-strong);color:var(--brand-strong);background:var(--surface)}
+.bar a.p{background:var(--brand-strong);color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid rgba(230,0,126,.28);outline-offset:2px}
+@media(max-width:430px){.hrow h1::before{height:22px}.scanner-start strong{padding:5px 9px}}
+
+
+
+/* v6.10.3 최종 의미 기반 색상 고정: 이전 CSS의 높은 선택자 우선순위까지 덮어씁니다. */
+:root{--ok:var(--brand-strong)}
+/* 일반 조치·참고·안내: 흰색/옅은 회색 */
+.flow,.flowstep.current,.sub,.note,.gd,.mode-note,.pre,.sample,.callscript,.a2,.fsp,.sym,.call,.metafoot{
+ background:var(--surface);border-color:var(--line);color:var(--ink-sub)
+}
+.sub,.note,.gd,.mode-note,.pre,.sample,.callscript,.metafoot{background:var(--surface-subtle)}
+.flowstep.current{border:1px solid var(--line);border-left:4px solid var(--brand);background:var(--surface)}
+.flowstep.done{color:var(--mut)}
+.flowstep.done .num{background:#F0F0F2;border:1px solid var(--line-strong);color:#4A4A50}
+.ref-title,.last-step{color:#4A4A50!important}
+.callscript b,.pre b,.a2 b,.fsp b,.flow h3,.sym h3{color:#3D3D42}
+/* 주요 행동: 마젠타 */
+.btn.primary,.btn.ok,.btn.no,.tel,.sbox .qgo,
+.flowchoice button[data-act],
+.flowchoice.next-actions button:first-child,
+.flowchoice.next-actions button:last-child{
+ border:1px solid var(--brand-strong);background:var(--brand-strong);color:#fff
+}
+.btn.primary:active,.btn.ok:active,.btn.no:active,.tel:active,.sbox .qgo:active,
+.flowchoice button[data-act]:active,.flowchoice.next-actions button:active{background:var(--brand-pressed)}
+/* 내부 이동·일반 선택: 중립 카드 + 마젠타 글자, 선택 상태만 마젠타 */
+.btn.nav,.btn.secondary,.btn.bk,.shr .btn,.flowchoice button,.sym button{
+ border:1px solid var(--line-strong);background:var(--surface);color:#4A4A50
+}
+.btn.nav,.flowchoice button[data-go]{color:var(--brand-strong)}
+.btn.nav:active,.btn.secondary:active,.btn.bk:active,.shr .btn:active,.flowchoice button:active,.sym button:active{
+ border-color:#EFC3D9;background:var(--brand-soft)
+}
+.flowchoice button.sel,.sym button.sel{border-color:var(--brand-strong);background:var(--brand-strong);color:#fff}
+/* 실제 해결·성공만 초록 */
+.btn.success,.flowchoice.final-choice button:first-child{
+ border:1px solid var(--success);background:var(--surface);color:var(--success)
+}
+.btn.success:active,.flowchoice.final-choice button:first-child:active{background:var(--success-soft)}
+.thx{color:var(--success)}
+/* 미해결 다음 단계는 마젠타 */
+.flowchoice.final-choice button:last-child{border-color:var(--brand-strong);background:var(--brand-strong);color:#fff}
+/* 실제 주의만 주황 */
+.notice{border-left-color:#D9822B;background:var(--warning-soft)}
+.notice .tag{background:#FDE9D2;color:var(--warning)}
+.notice.info{border-left-color:#C8C8CE;background:var(--surface)}
+.notice.info .tag{background:#F1F1F3;color:#4A4A50}
+.a2.inapp,.nojs{border-color:var(--warning-line);background:var(--warning-soft);color:#73400F}
+.a2.inapp>b,.ask-s{color:var(--warning)}
+
+.docl{margin-top:8px}.docl button{display:block;width:100%;min-height:48px;text-align:left;border:1px solid var(--line-strong);border-radius:11px;background:var(--surface);color:var(--brand-strong);padding:11px 15px;font:inherit;font-size:.88em;font-weight:700;cursor:pointer}.docl button:active{border-color:#EFC3D9;background:var(--brand-soft)}
+.dvback{margin:0 0 12px}.dvback .btn{width:100%;text-align:left;min-height:48px}.dv{padding:0;border:2px solid var(--brand-strong)}.dvh{display:flex;gap:10px;align-items:center;padding:15px 16px 4px}.dvh .ht{font-size:1.04em;line-height:1.42;font-weight:800}.dv .ans{padding-top:6px}.dvmore{margin:14px 0 4px}.dvmore .btn{width:100%;min-height:46px}
+  /* v17 글꼴: 윈도우에서는 Microsoft 글꼴(Segoe UI + 맑은 고딕), 아이폰·갤럭시는 기기 기본 글꼴 */
+  html,body,button,input,textarea,select{font-family:"Segoe UI","Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif}
+.clean-foot{margin:24px 0 14px;text-align:center;color:#9b91a2;font-size:.75em;line-height:1.4}
+
+  /* v33 : 자주 찾는 오류 · 예상 소요 시간/응대 멘트 · 문의용 요약 · 링크 모음 (기존 색 역할 유지: 중립 + 마젠타 행동) */
+  .hotbox{margin:20px 0 4px}.hotbox h2{margin:0 0 8px}
+  .hotrow{display:flex;flex-wrap:wrap;gap:8px}
+  .hot{min-height:46px;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 15px;font:inherit;font-size:.9em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .hot b{color:var(--brand-strong);font-weight:800}.hot span{color:var(--ink-sub);font-size:.88em;word-break:keep-all}
+  .hot:active{background:var(--brand-soft);border-color:#EFC3D9}
+  .prep{margin:10px 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-subtle)}
+  .eta{display:inline-flex;align-items:center;gap:6px;max-width:100%;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-sub);border-radius:999px;padding:5px 13px;font-weight:800;font-size:.9em;line-height:1.4}
+  .say{margin:9px 0 0;padding:8px 12px;border-left:4px solid var(--brand);background:var(--surface);border-radius:0 10px 10px 0;font-size:.95em;line-height:1.55;color:var(--ink)}
+  .say small{display:block;margin:0 0 3px;color:var(--mut);font-size:.78em;font-weight:700}
+  .sumbox{margin:14px 0 4px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-subtle)}
+  .sumbox>b{color:#3D3D42}
+  .sumbox .symopts{display:flex;gap:8px;flex-wrap:wrap}
+  .sumbox .symopts button{min-height:44px;border:1px solid var(--line-strong);background:var(--surface);color:#44444A;border-radius:10px;padding:9px 12px;font:inherit;font-size:.9em;font-weight:700;cursor:pointer}
+  .sumbox .symopts button.sel{border-color:var(--brand-strong);background:var(--brand-strong);color:#fff}
+  .sumtxt{margin:10px 0 0;padding:9px 11px;border:1px dashed var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink-sub);font-size:.88em;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+  .linkcard{width:100%;margin:12px 0 0;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;border:1px solid var(--line-strong);border-radius:13px;background:var(--surface);color:var(--ink);padding:13px 16px;font:inherit;cursor:pointer}
+  .linkcard:active{background:var(--brand-soft);border-color:#EFC3D9}
+  .linkcard span{min-width:0}.linkcard b{display:block;font-size:.98em}.linkcard small{display:block;margin-top:3px;color:var(--mut);font-size:.78em;font-weight:600}
+  .linkcard strong{flex:none;color:var(--brand-strong);font-size:1.2em}
+  .lk .lkpath{margin:8px 0 0;padding:7px 10px;border-radius:9px;background:var(--surface-subtle);color:var(--ink-sub);font-size:.86em;line-height:1.5;overflow-wrap:anywhere}
+  .lk .fb a.btn{display:inline-flex;align-items:center;justify-content:center}
+
+  /* v34 : 첫 화면 슬림화 — 카테고리 접기 · 2열 칩 (중립 + 마젠타 포인트, 기존 색 역할 유지) */
+  .cfold{margin:18px 0 4px}
+  .catt{width:100%;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;border:1px solid var(--line-strong);border-radius:13px;background:var(--surface);color:var(--ink);padding:10px 15px;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .catt:active{background:var(--brand-soft);border-color:#EFC3D9}
+  .catt span{min-width:0}.catt b{display:block;font-size:.96em}.catt small{display:block;margin-top:2px;color:var(--mut);font-size:.74em;font-weight:600;line-height:1.35;word-break:keep-all}
+  .catt strong{flex:none;color:var(--brand-strong);font-size:1.15em}
+  .cchips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+  .cchips[hidden]{display:none}
+  .cchip{min-height:50px;display:flex;align-items:center;gap:9px;text-align:left;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);padding:8px 10px;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .cchip:active{background:var(--brand-soft);border-color:#EFC3D9}
+  .cico{flex:none;min-width:38px;text-align:center;border-radius:8px;background:var(--brand-soft);color:var(--brand-strong);padding:3px 6px;font-size:.62em;font-weight:900;letter-spacing:-.01em}
+  .cnm{min-width:0;display:block}.cnm b{display:block;font-size:.88em;line-height:1.3;overflow-wrap:anywhere}.cnm small{display:block;margin-top:1px;color:var(--mut);font-size:.68em;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  @media(min-width:560px){.cchips{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(min-width:351px) and (max-width:559px){body:not(.xl) .cnm small{display:none}.cchip{min-height:46px}}
+  @media(max-width:350px){.cchips,body.xl .cchips{grid-template-columns:minmax(0,1fr)}}
+  body.xl .cchips{grid-template-columns:minmax(0,1fr)}
+  body.xl .cnm small{white-space:normal}
+    /* v35 : 추천 검색어 · 마지막 자가체크 · 신규 오류 제보 · 쉬는 시간 배너 (기존 색 역할 유지) */
+    .sbox .sug{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:12;background:var(--surface);border:1px solid var(--line-strong);border-radius:12px;box-shadow:0 8px 22px rgba(36,36,36,.12);overflow:hidden}
+    .sbox .sug[hidden]{display:none}
+    .sbox .sug button{position:static;transform:none;right:auto;top:auto;display:flex;width:100%;min-height:46px;align-items:center;gap:9px;border:0;border-bottom:1px solid #ECECF0;border-radius:0;background:var(--surface);color:var(--ink);padding:9px 13px;font:inherit;font-size:.9em;text-align:left;cursor:pointer}
+    .sbox .sug button:last-child{border-bottom:0}
+    .sbox .sug button.on,.sbox .sug button:active{background:var(--brand-soft)}
+    .sug .sc{flex:none;min-width:44px;max-width:40%;text-align:center;border-radius:7px;background:var(--brand-strong);color:#fff;font-size:.8em;font-weight:800;padding:1px 7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .sug .sc.f{background:#F1F1F3;color:#4A4A50;font-weight:700}
+    .sug .st{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .offbar{margin:12px 0 0;padding:8px 12px;border:1px solid var(--warning-line);border-radius:10px;background:var(--warning-soft);color:#73400F;font-size:.86em;line-height:1.45}
+    .chk{margin:12px 0 4px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-subtle)}
+    .chk>b{color:#3D3D42}
+    .chk label{display:flex;align-items:center;gap:10px;min-height:44px;padding:2px;cursor:pointer;font-size:.95em}
+    .chk input[type=checkbox]{width:22px;height:22px;flex:none;margin:0;accent-color:var(--brand-strong)}
+    .chk .symopts{display:flex;gap:8px;flex-wrap:wrap}
+    .chk .symopts button{min-height:44px;border:1px solid var(--line-strong);background:var(--surface);color:#44444A;border-radius:10px;padding:9px 12px;font:inherit;font-size:.9em;font-weight:700;cursor:pointer}
+    .chk .symopts button.sel{border-color:var(--brand-strong);background:var(--brand-strong);color:#fff}
+    .chk .cpbig{width:100%;min-height:52px;font-size:1em;margin-top:8px}
+    .rpt{margin:10px 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+    .rpt form{display:flex;gap:8px;margin-top:8px}
+    .rpt input[type=text]{flex:1;min-width:0;height:46px;border:1px solid var(--line-strong);border-radius:10px;padding:0 12px;font:inherit;font-size:.95em;color:var(--ink);background:var(--surface)}
+    .rpt input[type=text]:focus{border-color:var(--brand);outline:3px solid rgba(230,0,126,.12)}
+    .rpt .btn{flex:none}
+    /* v36 : 안내 맨 위 핵심 강조 1줄 */
+      .keyline{margin:6px 0 12px;padding:11px 14px;border:1px solid #EFC3D9;border-left:5px solid var(--brand);border-radius:11px;background:var(--brand-soft);color:var(--ink);font-weight:800;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+    .rpt input[disabled]{background:var(--surface-subtle);color:var(--mut)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="hrow"><h1><button type="button" id="goTitle" class="ttl" aria-label="처음 화면으로 돌아가기">판매마당 도우미</button></h1><div class="hbtns"><button type="button" id="goAsk" class="ask" aria-label="문의 연락처"><span class="ask-w"><span class="ask-t">문의</span><small class="ask-s" hidden>쉬는 시간</small></span></button><button type="button" id="goLk" class="ask" aria-label="자주 쓰는 링크 · 설치 파일">링크</button><button type="button" id="goGd" class="ask topinstall" aria-label="설치 또는 홈 화면 추가">설치</button><button class="fz" id="fz" type="button" aria-pressed="false" aria-label="글자 크기 바꾸기">글자</button></div></div>
+<div class="sbox"><div class="sfield"><input id="q" type="search" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="오류 번호·문구 입력" aria-label="검색"><button id="qx" type="button" aria-label="검색어 지우기">✕</button></div><button id="qgo" class="qgo" type="button">검색</button></div>
+<div class="hint">예: 188 · 스캐너 먹통 · 로그인 문자</div></div></header>
+<div id="updatebar" class="updatebar"><div class="wrap"><b>새 안내가 있어요.</b><button type="button" id="refreshApp">새로고침</button></div></div>
+<div class="wrap"><div id="nojs" class="nojs">⚠ 이 화면에서는 검색이 작동하지 않아요.<br>휴대폰의 <b>브라우저(크롬, 사파리)</b>로 열어 주세요. 메일이나 메신저 안에서 열면 막힐 수 있어요.</div></div>
+<main class="wrap" id="main"></main>
+<div class="wrap"><footer class="foot clean-foot">© 2026 강경준 · 업데이트 v38</footer><span id="asof" hidden></span><span id="ver" hidden></span><span id="loaded" hidden></span><span id="accessMode" hidden></span><span id="ftHours" hidden></span><span id="lb" hidden></span><span id="lbx" hidden></span><span id="lbi" hidden></span></div>
+<script>
+var DATA={"rev":19,"updated":"2026-12-14","asof":"2026-12-14","contacts":{"remote":{"name":"판매마당 원격지원","tel":"070-4080-2111","hours":"평일 10:00~19:00 (점심 12:00~13:00 제외, 빨간 날 휴무)","for":"PC 화면을 원격으로 함께 보며 해결해야 할 때"},"help":{"name":"판매마당 전화 상담","tel":"070-4080-2112","hours":"평일 10:00~19:00 (점심 12:00~13:00 제외, 빨간 날 휴무)","for":"오류 문구나 사용 방법을 전화로 안내받을 때"},"scanner":{"name":"신분증스캐너 헬프데스크","tel":"1577-7687","hours":"월~금 9:00~18:00","for":"신분증스캐너 장애 접수·고장 신고 해제·A/S를 문의할 때"},"kait":{"name":"KAIT(한국정보통신진흥협회)","tel":"1899-5098","hours":"월~금 9:30~18:00","for":"사전승낙·신분증 인증·등록 관련 문의(가능한 지원 범위는 상담 시 확인)"},"niceid":{"name":"나이스아이핀","tel":"1600-1522","hours":"월~금 9:00~18:00","for":"아이핀 본인확인 관련 문의(가능한 지원 범위는 상담 시 확인)"},"mobileid":{"name":"모바일신분증 고객센터","tel":"1688-0990","hours":"","for":"모바일 신분증 '잘못된 검증요청'·1201 오류 관련 문의(가능한 지원 범위는 상담 시 확인)"},"fraud":{"name":"부정가입방지 민원센터","tel":"1670-1382","hours":"","for":"부정가입 방지 관련 문의(가능한 지원 범위는 상담 시 확인)"},"bond":{"name":"보증보험사","tel":"1670-7000","hours":"","for":"보증보험 관련 문의(가능한 지원 범위는 상담 시 확인)"}},"err":[{"id":"e-242","code":"242","title":"장비 미등록 판매점입니다.","steps":["신분증스캐너가 등록되어 있지 않은 경우","경로: 로그인→신분증스캐너→장비등록→조회→등록","같은 PC에서 다른 판매점의 P코드로 로그인하면 242 오류가 나올 수 있어요.","조치: 해당 판매점의 P코드로 로그인하셨는지 확인해 주세요."],"contact":"","eta":"약 5분","need":"판매점 코드(P코드) 확인","say":"접속하신 판매점 코드가 맞는지 확인하고 있어요. 잠깐만 기다려 주세요."},{"id":"e-243","code":"243","title":"미승낙 판매점입니다.","steps":["미승낙 판매점이거나 폐점·취소된 판매점은 사용할 수 없어요.","조치: 사전승낙 상태인지 확인해 주세요.","같은 PC에서 다른 판매점의 P코드로 로그인하면 243 오류가 나올 수 있어요.","조치: 해당 판매점의 P코드로 로그인하셨는지 확인해 주세요."],"contact":""},{"id":"e-251","code":"251","title":"다른 사용자의 ID입니다.","steps":["다른 판매점의 P코드로 로그인하신 경우","조치: 해당 판매점의 P코드로 로그인하셨는지 확인해 주세요."],"contact":""},{"id":"e-246","code":"246","title":"IP 주소가 변경되었습니다.","steps":["신분증스캐너 정보변경을 진행해 주세요.","경로: 로그인→신분증스캐너→정보변경→조회→등록"],"contact":""},{"id":"e-247","code":"247","title":"PC 정보가 변경되었습니다.","steps":["신분증스캐너 정보변경을 진행해 주세요.","경로: 로그인→ 신분증스캐너→ 정보변경→ 조회→ 등록"],"contact":""},{"id":"e-248","code":"248","title":"PC 정보가 변경되었습니다.","steps":["신분증스캐너 정보변경을 진행해 주세요.","경로: 로그인→ 신분증스캐너→ 정보변경→ 조회→ 등록"],"contact":""},{"id":"e-249","code":"249","title":"PC 정보가 변경되었습니다.","steps":["신분증스캐너 정보변경을 진행해 주세요.","경로: 로그인→ 신분증스캐너→ 정보변경→ 조회→ 등록"],"contact":""},{"id":"e-250","code":"250","title":"IP 정보가 변경되었습니다.","steps":["신분증스캐너 정보변경을 진행해 주세요.","경로: 로그인→ 신분증스캐너→ 정보변경→ 조회→ 등록"],"contact":""},{"id":"e-171","code":"171","title":"스캐너를 사용중입니다.","steps":["다른 프로그램에서 신분증스캐너를 사용 중인 경우","조치: PC를 다시 시작한 뒤, 통신사 프로그램은 1개만 로그인해서 이용해 주세요."],"contact":""},{"id":"e-66","code":"66","title":"보안키 복호화에 실패하였습니다.","steps":["다른 프로그램에서 신분증스캐너를 사용 중인 경우","조치: PC를 다시 시작한 뒤, 통신사 포탈은 1개만 로그인해서 이용해 주세요.","조치: PC를 다시 시작한 뒤, 스캐너 등록을 진행해 주세요.","인터넷 익스플로러(IE)로는 신분증스캐너 등록이 안 돼요.","조치: 인터넷 익스플로러(IE)가 아닌 브라우저(크롬, 마이크로 엣지 등)를 이용해 주세요.","보안키 재발급","경로: 신분증스캐너→ 장비등록→ 보안키발급→ 보안키패스워드(ex. 0000) 입력→ 발급"],"contact":""},{"id":"e-166","code":"166","title":"보안키 복호화에 실패하였습니다.","contact":"scanner","steps":["신분증스캐너 드라이버가 설치되어 있는지 확인해 주세요. 통신시장유통질서건전화 사이트에서 배포하는 드라이버를 설치하지 않은 경우가 많아요.","[[f-28|PC 변경·포맷 후 다시 설치하는 방법 보기]]","참고: 그래도 같은 오류가 나오면 아래 [해봤는데 안 돼요]를 눌러 문의해 주세요."]},{"id":"e-116","code":"116","title":"신분증 스캐너 제어 실패","steps":["지금 해야 할 조치: 110·116·120 공통 해결 순서를 진행해 주세요.","[[f-43|110·116·120 공통 해결 순서 보기]]","오류별 추가 확인: USB 케이블 연결 상태와 통신사 포털을 하나만 실행했는지 확인해 주세요.","PC를 바꾸거나 포맷했다면 신분증스캐너 프로그램을 다시 설치해 주세요.","[[f-28|PC 변경·포맷 후 재설치 방법 보기]]"],"contact":"","eta":"약 3~5분","need":"스캐너 전원선 재연결","say":"스캐너 연결 상태를 확인하고 있어요. 2~3분만 기다려 주시면 바로 진행해 드릴게요."},{"id":"e-120","code":"120","title":"신분증 스캐너 제어 실패","steps":["지금 해야 할 조치: 110·116·120 공통 해결 순서를 진행해 주세요.","[[f-43|110·116·120 공통 해결 순서 보기]]","오류별 추가 확인: 다른 통신사에서는 정상인데 판매마당에서만 안 되면 사전승낙코드가 같은지 확인해 주세요.","[[f-31|사전승낙코드 확인 방법 보기]]"],"contact":"","eta":"약 3~5분","need":"스캐너 전원선 재연결","say":"스캐너 연결 상태를 확인하고 있어요. 2~3분만 기다려 주시면 바로 진행해 드릴게요."},{"id":"e-110","code":"110","title":"신분증 스캐너 제어 실패","steps":["지금 해야 할 조치: 110·116·120 공통 해결 순서를 진행해 주세요.","[[f-43|110·116·120 공통 해결 순서 보기]]","오류별 추가 확인: USB 케이블 연결 상태와 통신사 포털을 하나만 실행했는지 확인해 주세요.","PC를 바꾸거나 포맷했다면 신분증스캐너 프로그램을 다시 설치해 주세요.","[[f-28|PC 변경·포맷 후 재설치 방법 보기]]"],"contact":"","eta":"약 3~5분","need":"스캐너 전원선 재연결","say":"스캐너 연결 상태를 확인하고 있어요. 2~3분만 기다려 주시면 바로 진행해 드릴게요."},{"id":"e-129","code":"129","title":"규격외신분증 오류","steps":["참고: 신분증스캐너가 스캔한 데이터를 '일반적인 신분증' 규격으로 인식했을 때 나오는 오류예요.","여권을 거꾸로 뒤집어서 다시 스캔해 주세요.","스캔 후 인식된 정보는 수정 화면에서 직접 입력해 주세요."],"contact":""},{"id":"e-114","code":"114","title":"신분증스캐너 드라이버 오류입니다.","steps":["프로그램을 다시 설치한 뒤 이용해 주세요.","[[f-28|PC 변경·포맷 후 다시 설치하는 방법 보기]]"],"contact":""},{"id":"e-182","code":"182","title":"보안모듈이 초기화되지 않았습니다.","steps":["신분증스캐너 에이전트를 다시 설치해 주세요.","경로: 신분증스캐너→ Agent설치파일 다운로드→ 설치 진행","PC를 바꾸셨거나 포맷하신 경우에는 프로그램을 다시 설치한 뒤 이용해 주세요.","[[f-28|PC 변경·포맷 후 다시 설치하는 방법 보기]]"],"contact":""},{"id":"e-183","code":"183","title":"보안키 패스워드가 유효하지 않습니다.","contact":"scanner","steps":["신분증스캐너를 등록할 때 입력한 보안키(비밀번호)가 맞는지 확인해 주세요. 통신사 사이트에 접속한 뒤 입력해야 하는데 다른 값을 입력하면 이 오류가 나와요.","보안키를 모르거나 잘못 등록했다면 통신시장유통질서건전화 사이트(ICT 마켓)에서 보안키를 다시 발급받아 주세요.","보안키가 맞는데도 같은 오류가 나오면 KAIT Agent를 재실행해 주세요.","[[f-30|KAIT Agent 재실행 방법 보기]]","참고: 일시적으로 나오는 경우도 있어요. 그래도 안 되면 아래 [해봤는데 안 돼요]를 눌러 문의해 주세요."]},{"id":"e-188","code":"188","title":"신분증스캐너 재설치가 필요합니다.","steps":["신분증스캐너 에이전트를 다시 설치해 주세요.","경로: 신분증스캐너→ Agent설치파일 다운로드→ 설치 진행","PC를 바꾸셨거나 포맷하신 경우에는 프로그램을 다시 설치한 뒤 이용해 주세요.","[[f-28|PC 변경·포맷 후 다시 설치하는 방법 보기]]"],"contact":"scanner","eta":"약 10분 이상","need":"에이전트 재설치","say":"스캐너 프로그램을 다시 설치하는 중이에요. 10분 정도 걸릴 수 있어 잠시만 기다려 주세요."},{"id":"e-130","code":"130","title":"신분증스캐너 장애 조치 이후에 사용이 가능합니다. 장애조치는 헬프데스크에 문의하세요.","steps":["먼저 해보기: 신분증스캐너 뒷면의 전원선을 뺐다가 5초 뒤에 다시 꽂아 주세요.","계속 안 될 때: ICT 마켓 최종테스트를 진행하고, 나온 오류 문구를 다시 검색해 주세요.","[[f-27|ICT 마켓 최종테스트 방법 보기]]","다른 통신사에서는 되는데 판매마당에서만 안 되면 사전승낙코드가 서로 같은지 확인해 주세요.","[[f-31|사전승낙코드 확인 방법 보기]]","다른 통신사에서도 안 되면 신분증스캐너 장애 접수가 필요할 수 있어요."],"contact":"scanner","eta":"약 5~10분","need":"최종테스트 필요","say":"스캐너 점검 단계라 몇 분 걸릴 수 있어요. 잠시만 기다려 주시면 확인하고 바로 도와 드릴게요."},{"id":"e-133","code":"133","title":"신분증스캐너가 고장신고 되어 있습니다.","steps":["신분증스캐너 고장 신고가 해제되어야 사용할 수 있어요.","조치: 신분증스캐너 헬프데스크(1577-7687)에 고장 조치와 해제를 문의해 주세요.","해제가 확인된 뒤 다시 스캔해 주세요. 같은 오류가 계속되면 헬프데스크에 해제 상태를 다시 확인해 주세요."],"contact":"scanner"},{"id":"e-124","code":"124","title":"신분증스캐너 처리오류입니다. 해당 통신사 헬프데스크에 문의하세요.","contact":"","steps":["판매마당 공지사항에서 '신분증 공통 모듈 업데이트 설치하기'를 열어 주세요.","판매마당 초기화면 아래쪽의 설치파일을 선택해 설치해 주세요.","설치가 끝나면 다시 스캔해 보세요.","그래도 안 되면 KAIT Agent를 설치해 주세요.","참고: 크롬에서 'This menu is protected' 메시지가 나오며 내려받을 수 없으면 엣지로 진행해 보세요."]},{"id":"e-191_192","code":"191/192/138","title":"PC시간이 유효하지 않습니다.","steps":["PC 시간을 현재 시각으로 조정해 주세요.","다른 통신사 전산에서도 같은 메시지가 나오는지 확인해 주세요. 같은 메시지가 나오면 신분증스캐너 고객지원으로 문의해 주세요."],"contact":""}],"faq":[{"id":"f-01","cat":"문서스캐너","q":"일반서식 스캔에서 스캐너를 선택하라고 나와요","a":"먼저 해보기: 이 안내는 종이 서류를 읽는 일반 스캐너용이에요. 신분증스캐너 등록·고장 안내와 구분해 주세요.\n환경설정에서 [스캐너 선택]을 누르고, 이름이 WIA로 시작하지 않는 기본 드라이버(예: TWAIN)를 선택해 주세요.\n[[f-42|일반서식 스캔 환경설정 자세히 보기]]\nU+ Cross Agent 스캔 초기화가 필요하면 아래 공통 안내를 이용해 주세요.\n[[f-29|U+ Cross Agent 스캔 초기화 방법 보기]]"},{"id":"f-02","cat":"신분증스캐너","q":"msg5012 모듈 오류","a":"참고: 스캐너가 정상인지 먼저 테스트해 볼 수 있어요. 테스트에서 오류 문구가 나오면 그 문구로 다시 검색해 주세요.\n[[f-27|ICT 마켓 최종테스트 방법 보기]]\n신분증 스캐너의 전원 선을 뺐다가 5초 뒤에 다시 연결한 다음, 다시 시도해 주세요.\n참고: KAIT Agent를 재실행해 보세요. 그래도 안 되면 문의해 주세요.\n[[f-30|KAIT Agent 재실행 방법 보기]]"},{"id":"f-03","cat":"문서스캐너","q":"PC 초기화 후 일반서식 스캐너 목록이 비어 있어요","a":"먼저 해보기: 사용 중인 일반 스캐너의 승인된 TWAIN 드라이버가 설치되어 있는지 확인해 주세요.\n드라이버 설치 뒤 판매마당의 일반서식스캔 → 환경설정 → 스캐너 선택에서 WIA가 아닌 기본 드라이버를 골라 주세요.\n[[f-42|일반서식 스캔 환경설정 자세히 보기]]\n참고: 이 안내는 일반서식 문서 스캐너용이며, 신분증스캐너 최종테스트와는 다른 절차예요."},{"id":"f-04","cat":"신분증스캐너","q":"펌웨어버전을 가져올수 없습니다.","a":"통신시장유통질서건전화 사이트(ICT 마켓)에서 신분증스캐너 최종테스트를 진행해 주세요.\n메뉴는 신분증스캐너 → 장비등록 → 장비등록확인 → 최종테스트 순서예요.\n최종테스트에서 보안키 관련 응답이 나오면 스캐너 제조사에 문의해 주세요.\n다른 오류 문구가 나오면 그 문구를 이 도우미에서 검색해 주세요.\n[[f-27|ICT 마켓 최종테스트 방법 보기]]\n참고: PC를 바꾼 뒤에 이 메시지가 나오면 신분증스캐너 드라이버를 먼저 설치해 주세요.\n[[f-28|PC 변경·포맷 후 다시 설치하는 방법 보기]]\n참고: 다른 통신사에서는 되는데 판매마당에서만 나오면 사전승낙코드를 확인해 주세요.\n[[f-31|다른 통신사는 되는데 판매마당만 안 될 때 보기]]\n[[f-30|KAIT Agent 재실행 방법 보기]]"},{"id":"f-27","cat":"신분증스캐너","q":"신분증스캐너 최종테스트 하는 방법 (ICT 마켓)","a":"1. 통신시장유통질서건전화 사이트(ICT 마켓)에 로그인해 주세요.\n2. 신분증스캐너 → 장비등록 → 장비등록확인 → 최종테스트 순서로 들어가 주세요.\n3. 최종테스트를 진행해 주세요.\n4. 오류가 있으면 화면 위에 별도 팝업 창으로 메시지가 떠요(사진 ⑥). 그 문구를 그대로 이 도우미에서 다시 검색해 주세요.\n참고: 아래 '인식결과 보이는 곳' 칸은 현재 테스트 진행 단계를 보여 주는 칸이에요. 오류 내용은 팝업 창에서 확인해 주세요.\n참고: 이 최종테스트는 신분증스캐너용이에요. 일반서식 문서 스캐너 설정은 별도 안내를 이용해 주세요.\n[[f-42|일반서식 스캔 환경설정 보기]]"},{"id":"f-05","cat":"문서스캐너","q":"서류 전송했는데 거래처(대리점)에서 못받았대요","a":"판매마당 > 개통지원(스캔) 또는 알뜰폰(스캔) > 가입진행현황에서 서류가 잘 전송되었는지 확인해 주세요.\n전송은 되었는데 거래처(대리점)에서 받지 못했다고 하면, 일반서식 스캔인지 전자서식 스캔인지 확인해 주세요.\n개통 건은 전자서식 스캔으로, CS 업무는 일반서식 스캔으로 진행해야 해요."},{"id":"f-06","cat":"문서스캐너","q":"판매마당 스캔 화면이 로딩되지 않고 하얗게(빈 화면으로) 나와요","a":"먼저 해보기: 스캔 화면이 열리지 않고 하얗게만 보이면 엣지 설정을 기본값으로 되돌려 주세요.\n1. 엣지 오른쪽 위의 점 3개(···) 아이콘을 눌러 [설정]으로 들어가 주세요.\n2. 왼쪽 메뉴에서 [원래대로 설정]을 누르고 [설정을 기본값으로 복원]을 눌러 주세요.\n3. 안내 창에서 [초기화]를 누른 뒤 판매마당에 다시 로그인해 주세요.\n[[f-45|엣지·크롬 설정 초기화 방법 (사진으로 보기)]]\n계속 안 될 때: 스캔 메뉴 자체가 뜨지 않으면 사전승낙코드와 관련된 문제일 수 있어요.\n참고: 이 안내는 스캔 화면(창) 자체가 열리지 않을 때예요. 스캔은 됐는데 이미지가 보이지 않는 경우는 이 안내가 아니에요."},{"id":"f-07","cat":"세일즈올","q":"모바일신분증","a":"QR을 다시 인식해 보시고, 네트워크를 바꿔 보세요. (와이파이 ↔ 데이터)\n모바일신분증 앱을 재설치(또는 업데이트)해 주세요.\n'잘못된 검증요청'이나 1201 오류가 계속 나오면 모바일신분증 고객센터(1688-0990)로 문의해 주세요."},{"id":"f-08","cat":"로그인·계정","q":"판매마당 로그인되나, 세일즈올 로그인 불가","a":"로그인하실 때 '마당'과 '판매점' 선택이 맞는지 확인해 주세요. 판매점 계정은 반드시 '판매점'으로 선택해서 로그인하셔야 해요."},{"id":"f-09","cat":"로그인·계정","q":"판매점 계정정보를 확인할 수 없습니다.","a":"이 안내는 비밀번호가 맞지 않을 때 나와요. 비밀번호를 대소문자를 구분해서 다시 입력해 주세요.\n아이디가 대문자로 입력되면서 비밀번호도 대문자로 설정된 경우가 많아요. 대문자로도 시도해 보세요.\n그래도 안 되면 비밀번호를 초기화한 뒤 다시 시도해 주세요."},{"id":"f-10","cat":"로그인·계정","q":"계정 폐쇄됨","a":"60일 이상 로그인하지 않으면 계정이 폐쇄돼요. 이 경우에는 신규 계정을 신청해 주세요."},{"id":"f-11","cat":"로그인·계정","q":"알뜰통신사 안보임(?)","a":"판매마당 > 판매점관리 > 판매점조회 > POS실거래정보에서 POS코드를 입력한 뒤, KP코드(알뜰폰) 거래를 조회해 주세요."},{"id":"f-12","cat":"로그인·계정","q":"판매마당 로그인 시 인증받을 휴대폰번호 바꾸고싶어요","a":"로그인한 뒤 '정보 수정'에서 변경해 주세요.\n인증번호를 받을 수 없는 상태라면 계정을 새로 만들어 주셔야 해요."},{"id":"f-15","cat":"문서스캐너","q":"일반서식 스캔 오류(NET 4.0·KAIT 연동)","a":"먼저 해보기: NET 4.0과 KAIT 연동 모듈이 설치되어 있는지 확인해 주세요.\n설치가 필요하면 판매마당 공지나 담당 지원이 안내한 승인된 경로를 이용해 주세요.\n참고: 이 안내는 일반서식 문서 스캔용이며, 신분증스캐너 장애 접수와는 다른 절차예요."},{"id":"f-16","cat":"신분증스캐너","q":"신분증 스캐너 오류 확인 프로그램","a":"시작 > 모든 프로그램 > 신분증스캐너 폴더 > 장애진단을 실행해 주세요."},{"id":"f-17","cat":"문서스캐너","q":"RUN SCAN ERROR","a":"먼저 해보기: 판매마당 공지나 담당 지원에서 안내한 승인된 설치 경로로 U+ Cross Agent를 다시 확인해 주세요.\n계속 안 될 때: 임의로 백신을 삭제하거나 보호 기능을 끄지 말고, 원격지원 또는 담당 지원에 설치 차단 여부를 확인해 주세요.\n오래된 Internet Explorer 대신 현재 지원되는 엣지나 크롬에서 다시 시도해 주세요."},{"id":"f-18","cat":"문서스캐너","q":"DAX 오류","a":"KAIT 연동 ActiveX를 설치한 뒤 인터넷을 다시 시작해 주세요."},{"id":"f-19","cat":"문서스캐너","q":"MSXML 3.0 SP1 오류 / 메뉴가 안 떠요","a":"판매마당 최적화(신뢰 사이트 등록)를 진행해 주세요."},{"id":"f-20","cat":"문서스캐너","q":"W2X 파일을 읽어들이는데 실패했습니다 (경로를 확인하세요)","a":"먼저 해보기: 이 메시지는 스캔 화면에서 U+ Cross Agent가 필요한 파일을 불러오지 못할 때 나와요. 아래 순서대로 하나씩 해 보세요.\n1단계 · U+ Cross Agent 스캔 초기화\n화면 오른쪽 아래, 시계 옆의 위쪽 화살표(^)를 눌러 U+ Cross Agent 아이콘을 마우스 오른쪽 버튼으로 누른 뒤 [스캔 초기화]를 눌러 주세요. 그다음 스캔 메뉴에 다시 들어가 확인해 주세요.\n[[f-29|U+ Cross Agent 스캔 초기화 방법 보기]]\n2단계 · 브라우저 초기화 (1단계로 안 될 때)\n1. 판매마당 창에서 Ctrl + Shift + Delete 키를 함께 눌러 주세요.\n2. '캐시된 이미지 및 파일'을 선택하고 [지금 지우기](크롬은 [인터넷 사용 기록 삭제])를 눌러 주세요.\n3. 브라우저 설정에서 [원래대로 설정] → [설정을 기본값으로 복원] → [초기화]를 눌러 주세요.\n4. 브라우저를 모두 닫았다가 다시 열고 판매마당에 로그인해 주세요.\n[[f-45|엣지·크롬 설정 초기화 방법 (사진으로 보기)]]\n참고: 즐겨찾기·방문 기록·저장된 암호는 지워지지 않아요.\n3단계 · 컴퓨터 재부팅 (2단계로도 안 될 때)\n1. 열려 있는 창을 모두 닫고 컴퓨터를 다시 시작해 주세요.\n2. 컴퓨터가 켜지면 바탕화면의 U+ Cross Agent 아이콘을 먼저 두 번 눌러 실행해 주세요.\n3. 판매마당에 다시 로그인한 뒤 스캔 메뉴에 들어가 주세요.\n계속 안 될 때: 1~3단계를 모두 했는데도 같은 메시지가 나오면 아래 [해봤는데 안 돼요]를 눌러 연락해 주세요.","eta":"약 5~10분","need":"PC 재부팅이 필요할 수 있어요","say":"스캔 프로그램을 다시 연결하고 있어요. 재부팅이 필요할 수 있어 5~10분 정도 걸릴 수 있습니다."},{"id":"f-21","cat":"문서스캐너","q":"일반서식 스캔에서 스캐너 선택이 반응하지 않아요","a":"먼저 해보기: U+ Cross Agent 스캔 초기화를 한 뒤 스캔 화면에 다시 들어가 주세요.\n[[f-29|U+ Cross Agent 스캔 초기화 방법 보기]]\n[[f-42|일반서식 스캔 환경설정 방법 보기]]\n계속 안 될 때: 승인된 판매마당 설치 경로로 프로그램 상태를 확인하고, 임의로 보안 프로그램을 삭제하거나 보호 기능을 바꾸지 말고 판매마당 원격지원 또는 담당 지원에 문의해 주세요.\n참고: 이 안내는 일반서식 문서 스캐너용이에요."},{"id":"f-22","cat":"문서스캐너","q":"재설치를 진행해보고 싶은데 어떤 걸 삭제해야 할까요?","a":"이전 스캔은 '판매점 스캔 시스템 ver.2.1', 새 스캔은 'U+ 스캔 시스템'이에요."},{"id":"f-23","cat":"로그인·계정","q":"로그인 SMS가 오지 않아요","a":"인터넷 옵션 > 일반 > 설정 > 임시 인터넷 파일에서 '웹페이지를 열 때마다'로 설정해 보세요."},{"id":"f-24","cat":"로그인·계정","q":"계정이 잠겼어요 (30일 이상 60일 미만 미접속)","a":"30일 이상 로그인하지 않으면 계정이 잠겨요. 잠금 해제를 신청한 뒤 대리점 승인을 받으면 사용할 수 있어요.\n참고: 60일 이상 로그인하지 않으면 계정이 폐쇄돼요. 이때는 새 계정을 신청해 주세요."},{"id":"f-26","cat":"결제","q":"단말기·유심 결제를 일반 카드나 현금으로 할 수 있나요?","a":"일반 카드 결제는 상위 점이 직영점인 경우만 가능해요.\n현금 결제는 직영점과 대리점 모두 가능해요.\n여신을 초과하면 '현금' 결제 버튼이 비활성화돼요."},{"id":"f-28","cat":"신분증스캐너","q":"PC를 바꾸거나 포맷한 뒤 신분증스캐너 다시 설치하는 방법","a":"1. ICT 마켓 또는 판매마당 공지의 승인된 경로에서 신분증스캐너 드라이버를 설치해 주세요.\n2. 같은 승인된 경로에서 Agent(에이전트)를 설치해 주세요.\n3. 보안키를 발급받아 주세요.\n4. 정보변경을 등록해 주세요.\n[[f-27|설치가 끝난 뒤 신분증스캐너 최종테스트 방법 보기]]\n참고: 설치 파일의 출처가 확실하지 않으면 임의로 설치하거나 보안 기능을 바꾸지 말고 신분증스캐너 헬프데스크(1577-7687) 또는 판매마당 원격지원에 확인해 주세요."},{"id":"f-29","cat":"문서스캐너","q":"U+ Cross Agent 스캔 초기화 방법","a":"💡 핵심: 작업표시줄 오른쪽 아래 ^ → 회색 동그라미 아이콘 우클릭 → [스캔 초기화]를 누르세요!\n1. 화면 오른쪽 아래, 시계 옆의 위쪽 화살표(^, 숨겨진 아이콘 표시)를 눌러 주세요.\n2. 회색 동그라미 모양의 U+ Cross Agent 아이콘을 찾아 주세요.\n3. 아이콘을 마우스 오른쪽 버튼으로 누른 뒤 [스캔 초기화]를 눌러 주세요.\n4. 판매마당 스캔 메뉴에 다시 들어가 확인해 주세요.\n참고: 아이콘이 보이지 않으면 바탕화면의 U+ Cross Agent 아이콘을 두 번 눌러 실행한 뒤 다시 확인해 주세요.\n참고: 같은 증상이 계속되면 PC를 다시 시작한 뒤 [해봤는데 안 돼요]를 눌러 문의처를 확인해 주세요.\n[[f-30|KAIT Agent 재실행 방법 보기]]\n[[f-42|일반서식 스캔 환경설정 보기]]","eta":"약 2분","need":"스캔 초기화","say":"스캔 프로그램을 초기화하고 다시 접속해 볼게요. 1~2분이면 됩니다."},{"id":"f-42","cat":"문서스캐너","q":"일반서식 스캔(문서용 일반 스캐너)이 안 돼요","a":"💡 핵심: 스캐너 선택 시 이름이 'WIA'로 시작하지 않는 드라이버(TWAIN)를 고르세요!\n먼저 해보기: 이 안내는 종이 서류를 읽는 일반 스캐너용이에요. 신분증스캐너 등록·고장 안내와 구분해 주세요.\n1. 판매마당 접속 전에 바탕화면의 U+ Cross Agent 아이콘을 두 번 눌러 실행해 주세요.\n2. 작업표시줄의 U+ Cross Agent 아이콘을 오른쪽 버튼으로 눌러 [스캔 초기화]를 눌러 주세요.\n3. 판매마당에 다시 로그인해 일반서식스캔 → [환경설정]으로 들어가 주세요.\n4. [스캐너 선택]을 누르고, 이름이 WIA로 시작하지 않는 기본 드라이버(예: TWAIN)를 골라 [선택]을 눌러 주세요.\n5. 스캔방식은 연속(ADF), 단면/양면은 단면, 스캔설정창 띄우기는 해제, 저장소 옵션은 3으로 정한 뒤 [입력]을 눌러 주세요.\n참고: 스캐너 선택 창이 다른 화면 뒤에 가려질 수 있어요. 안 보이면 작업표시줄을 확인해 주세요.\n[[f-29|U+ Cross Agent 스캔 초기화 방법 보기]]"},{"id":"f-30","cat":"문서스캐너","q":"스캔 화면에 'http' 오류나 빈 메시지, 깨진 글씨가 나와요 (KAIT Agent 재실행)","a":"1. 화면 오른쪽 아래, 시계 옆의 위쪽 화살표(^, 숨겨진 아이콘 표시)를 눌러 주세요.\n2. KAIT Agent 아이콘을 찾아 마우스 오른쪽 버튼을 눌러 주세요.\n3. 메뉴에서 [재실행]을 눌러 주세요.\n4. 판매마당 스캔 화면에 다시 들어가 확인해 주세요.\n참고: 이 방법은 http 오류, 빈 메시지, 깨진 글씨, MSG_5001·MSG_5008이 나올 때 이용해요.\n참고: 같은 증상이 계속되면 PC를 다시 시작해 주세요.\n[[f-29|U+ Cross Agent 스캔 초기화 방법 보기]]\n[[f-27|신분증스캐너 최종테스트 방법 보기]]"},{"id":"f-31","cat":"신분증스캐너","q":"신분증 스캔이 다른 통신사에서는 되는데 판매마당에서만 안 돼요","a":"1. 판매마당 스캔 화면 왼쪽에서 사전승낙코드를 확인해 주세요. 빨간색 코드는 정상이고, 검정색은 코드가 여러 개일 때 표시돼요.\n2. ICT 마켓에 등록된 코드와 같은지 비교해 주세요. 다르면 판매점에서 직접 수정할 수 있어요.\n3. 코드가 같은데도 안 되면 거래 중인 대리점에 사전승낙코드 재매칭(선임)을 요청해 주세요.\n4. 선임이나 사전승낙 절차는 KAIT(1899-5098)에 문의하되, 가능한 지원 범위는 상담 시 확인해 주세요.\n참고: 다른 통신사 전산에서도 신분증 스캔이 안 되면 신분증스캐너 장애일 수 있어요. 이때는 신분증스캐너 헬프데스크(1577-7687)에 문의해 주세요.\n[[f-27|신분증스캐너 최종테스트 방법 보기]]"},{"id":"f-32","cat":"문서스캐너","q":"'CrossManager를 여시겠습니까?' 창이 나오거나 스캔 에이전트가 실행되지 않았다고 나와요","a":"먼저 해보기: 스캔 화면을 닫고 다시 연 뒤, 'CrossManager를 여시겠습니까?' 창이 나오면 'CrossManager 열기'를 눌러 주세요.\n계속 안 될 때\n1. U+ CrossAgent 아이콘을 실행해 주세요. 판매마당에 들어가기 전에 바탕화면의 U+ CrossAgent 아이콘을 두 번 눌러 실행하면 돼요. (사진 ①)\n2. 실행 중이면 화면 오른쪽 아래, 시계 옆의 위쪽 화살표(^)를 눌러 숨겨진 아이콘에서 U+ CrossAgent 아이콘을 마우스 오른쪽 버튼으로 누르고 [종료]를 눌러 주세요. (사진 ②)\n3. 종료한 뒤 바탕화면의 U+ CrossAgent 아이콘을 다시 실행하고, 판매마당에 다시 접속해 스캔을 확인해 주세요.\n4. 그래도 안 되면 U+ CrossAgent를 재설치해 주세요. 판매마당 공지나 담당 지원이 안내한 승인된 경로를 이용해 주세요.\n[[f-29|U+ Cross Agent 스캔 초기화 방법 보기]]\n[[f-37|'스캔 프로그램 업데이트' 메시지 안내 보기]]"},{"id":"f-33","cat":"문서스캐너","q":"일반서식 스캔과 전자서식 스캔을 동시에 열 수 없나요?","a":"스캔 프로그램이 서로 충돌하지 않도록, 스캔 화면은 하나의 스캔 메뉴만 열 수 있어요.\n참고: 일반서식 스캔과 전자서식 스캔 중 하나만 열어 주세요. 다른 스캔 메뉴가 열려 있으면 먼저 닫은 뒤 열어 주세요."},{"id":"f-35","cat":"로그인·계정","q":"로그인할 때 인증번호 입력창(팝업)이 안 떠요","a":"1. 주소창 오른쪽에 팝업 차단 표시가 있는지 확인해 주세요.\n2. 표시를 눌러 이 사이트의 팝업을 항상 허용해 주세요.\n3. 허용한 뒤 판매마당에 다시 로그인해 주세요.\n참고: 표시가 없으면 크롬은 설정 → 개인정보 보호 및 보안 → 사이트 설정 → 팝업 및 리디렉션, 엣지는 설정 → 쿠키 및 사이트 권한 → 팝업 및 리디렉션에서 판매마당 주소를 허용에 추가해 주세요."},{"id":"f-36","cat":"로그인·계정","q":"밤이나 새벽에는 판매마당(세일즈올)에 접속이 안 되나요?","a":"판매마당과 세일즈올은 오전 8시부터 오후 10시까지 접속할 수 있어요.\n참고: 이 시간과 전화 상담 운영시간은 달라요. 전화 상담 운영시간은 위쪽 [문의] 버튼에서 확인해 주세요."},{"id":"f-37","cat":"문서스캐너","q":"'스캔 프로그램 업데이트가 필요합니다' 메시지가 계속 나와요","a":"먼저 해보기: 판매마당 주소가 https://nsmd.uplus.co.kr 로 맞는지 확인하고, 판매마당 공지에서 안내한 승인된 설치 파일로 U+ Cross Agent를 확인해 주세요.\n[[f-32|CrossAgent 아이콘 실행·종료 후 재접속 방법 보기]]\n계속 안 될 때: 백신 삭제나 보호 기능 변경을 직접 진행하지 말고 원격지원 또는 담당 지원에 설치 차단 여부를 확인해 주세요. 윈도우 7이라면 지원 가능한 PC 환경인지도 함께 확인해 주세요."},{"id":"f-38","cat":"세일즈올","q":"세일즈올 앱은 어떤 기기에서 쓸 수 있나요? (설치 방법)","a":"참고: 세일즈올 앱은 아이패드는 iOS 17.6 이상, 안드로이드는 8.0 이상에서 쓸 수 있어요. 업데이트가 지원되지 않는 태블릿은 이용이 제한돼요.\n1. 인터넷 창에 https://salesall.uplus.cool/download/AppDownload 를 입력해 다운로드 페이지로 이동해 주세요.\n2. 아이패드는 설정 → 일반 → VPN 및 기기관리에서 'LG Uplus Corp'를 신뢰함으로 설정해 주세요.\n3. 안드로이드는 설정 → 애플리케이션 → 오른쪽 위 점 3개 → 특별한 접근 → 모든 파일에 대한 접근에서 U+ Sales All을 'ON'으로 해 주세요.\n참고: 세일즈올에서도 판매마당 아이디와 비밀번호로 로그인해요."},{"id":"f-39","cat":"세일즈올","q":"아이패드(iOS 26)에서 화면이 확대되거나 축소돼요","a":"참고: iOS 26에서 추가된 '스테이지 매니저' 때문에 화면이 확대·축소될 수 있어요. 전체화면 앱으로 바꾸면 예방할 수 있어요.\n1. 아이패드 설정에서 맨 위 검색창에 '스테이지 매니저'를 검색해 주세요.\n2. '전체화면 앱'으로 설정해 주세요.\n참고: 제어센터에서 스테이지 매니저를 끄는 방법도 있어요."},{"id":"f-40","cat":"세일즈올","q":"홈(인터넷·TV) 신규가입 신청서는 신분증을 어디서 스캔하나요?","a":"1. 판매마당 개통지원(스캔) 메뉴에서 '전자(홈)서식스캔'을 열어 신분증과 필요한 구비서류를 스캔해 주세요.\n2. 태블릿의 세일즈올에서 신청서를 작성하고, 신분증과 구비서류를 첨부해 완료해 주세요.\n3. 개통실로 전송해 주세요.\n참고: 종이서류는 기존 일반서식 스캔을 이용해 주세요.\n참고: 작성한 가입신청서는 이메일이나 문자로 보낼 수 있고, 출력은 제공하지 않아요."},{"id":"f-43","cat":"신분증스캐너","q":"110·116·120 신분증스캐너 제어 실패 공통 해결 순서","a":"1. 신분증스캐너 뒷면의 전원선을 뺐다가 5초 뒤 다시 꽂아 주세요.\n2. 아직 안 되면 ICT 마켓에서 신분증스캐너 최종테스트를 진행해 주세요.\n[[f-27|신분증스캐너 최종테스트 방법 보기]]\n3. 최종테스트에서 나온 오류 문구를 이 도우미에서 다시 검색해 주세요.\n참고: 110·116·120 오류 번호는 각각 검색 결과로 유지되며, 오류별 추가 확인은 각 안내에 따로 표시돼요."},{"id":"f-44","cat":"문서스캐너","q":"엣지 기본 브라우저 설정에서 판매마당 주소(nsmd.uplus.co.kr) 삭제하는 방법","a":"1. 엣지 오른쪽 위의 점 3개(···) 아이콘을 눌러 주세요.\n2. [설정]으로 들어가 주세요.\n3. 왼쪽 메뉴에서 [기본 브라우저]를 눌러 주세요.\n4. 오른쪽 'Internet Explorer 모드 페이지' 칸에 nsmd.uplus.co.kr 주소가 있으면 삭제해 주세요.\n참고: 이 안내는 엣지 기준이에요.\n[[f-45|엣지·크롬 설정 초기화 방법 보기]]"},{"id":"f-45","cat":"문서스캐너","q":"엣지·크롬 설정을 기본값으로 되돌리는 방법 (설정 초기화)","a":"1. 엣지 오른쪽 위의 점 3개(···) 아이콘을 눌러 주세요.\n2. [설정]으로 들어가 주세요.\n3. 왼쪽 메뉴에서 [원래대로 설정]을 눌러 주세요.\n4. [설정을 기본값으로 복원]을 눌러 주세요.\n5. 안내 창이 뜨면 [초기화]를 눌러 주세요.\n6. '설정이 재설정 되었습니다.' 메시지가 나오면 끝이에요.\n참고: 크롬을 쓰는 경우에는 오른쪽 위 점 3개(⋮) 아이콘 → [설정] → 왼쪽 메뉴의 [설정 초기화] → [설정을 기본값으로 복원] 순서로 진행해 주세요(사진 ④).\n참고: 엣지 안내 창 기준으로, 시작 페이지·새 탭 페이지·검색 엔진·고정된 탭이 다시 설정되고, 모든 확장 기능이 꺼지며 쿠키 같은 임시 데이터가 지워져요. 즐겨찾기·방문 기록·저장된 암호는 삭제되지 않아요.\n[[f-44|엣지 기본 브라우저 설정에서 판매마당 주소 삭제하는 방법 보기]]"},{"id":"f-46","cat":"로그인·계정","q":"로그인을 진행했는데 로그인 화면에서 넘어가지지 않아요","a":"먼저 해보기: 엣지의 기본 브라우저 설정에 판매마당 주소가 들어 있는지 확인해 주세요.\n1. 엣지 오른쪽 위의 점 3개(···) 아이콘을 눌러 주세요.\n2. [설정]으로 들어가 주세요.\n3. 왼쪽 메뉴에서 [기본 브라우저]를 눌러 주세요.\n4. 오른쪽 'Internet Explorer 모드 페이지' 칸에 nsmd.uplus.co.kr 주소가 있으면 삭제해 주세요.\n5. 판매마당에 다시 로그인해 주세요.\n참고: 이 안내는 엣지 기준이에요.\n[[f-45|엣지·크롬 설정 초기화 방법 보기]]"},{"id":"f-47","cat":"접속·통신","q":"[500·502·NETWORK_ERR] 일시적인 통신·서버 오류","a":"먼저 해보기: 화면에 500, 502, NETWORK_ERR가 나오면 일시적인 통신·서버 오류일 수 있어요. 아래 순서대로 해 보세요.\n1. F5(새로고침)를 누르거나 판매마당에 다시 접속한 뒤 다시 시도해 주세요.\n2. 사내망(매장 인터넷)이나 와이파이 연결 상태를 확인해 주세요.\n3. 계속 반복되면 아래 [해봤는데 안 돼요]를 눌러 원격지원으로 문의해 주세요.","eta":"약 1~3분","need":"새로고침 · 재접속","say":"잠시 통신 오류가 있어 다시 접속해 볼게요. 1~2분만 기다려 주세요."}],"alias":[{"say":["여권","외국인","규격외"],"to":["e-129"]},{"say":["하얘","하얀","하얗","빈화면","흰화면","백지","스캔화면","스캔창","로딩","로딩안","안열려","창이안뜨","화면이안열","안열리"],"to":["f-06","f-45"]},{"say":["포맷","pc바꿨","컴퓨터바꿨","새컴퓨터","pc교체","컴퓨터교체","윈도우재설치"],"to":["f-28","e-188","f-03"]},{"say":["판매점코드","피코드","p코드"],"to":["e-242","e-243","e-251"]},{"say":["수리","고장신고","에이에스"],"to":["e-133"]},{"say":["=ie","익스","explorer"],"to":["e-66","f-17"]},{"say":["엣지","edge"],"to":["f-06","e-66"]},{"say":["로긴","로그인안","로그온"],"to":["f-09","f-23","f-08"]},{"say":["최종테스트","스캐너테스트","ict","장비등록확인","통신시장유통질서","유통질서","건전화"],"to":["f-27","f-04"]},{"say":["전원선","전원케이블","전원코드"],"to":["e-120","e-116","e-110","e-130"]},{"say":["스캔초기화","ca초기화","ca에이전트","caagent","크로스에이전트","crossagent","cross agent","u+ca","u+ ca","유플러스ca","숨겨진아이콘","시계옆"],"to":["f-29","f-01","f-21"]},{"say":["kait","카이트","ka재실행","http오류","http에러","http500","빈메시지","빈메세지","깨진글씨","외계어","msg5001","msg5008"],"to":["f-30","f-02","f-04"]},{"say":["판매마당만","판매마당에서만","타사는","타사에서는","다른통신사","사전승낙","선임","승낙코드","승낙번호"],"to":["f-31","e-130","e-243"]},{"say":["크로스매니저","crossmanager","스캔에이전트가실행","crossagent","아이콘","재접속","종료"],"to":["f-32","f-37"]},{"say":["동시에","일반서식전자서식","하나의스캔메뉴"],"to":["f-33"]},{"say":["팝업차단","팝업허용","인증창","인증팝업"],"to":["f-35","f-23"]},{"say":["접속시간","접속가능","몇시까지","몇시부터","마감시간","운영시간","야간","새벽"],"to":["f-36"]},{"say":["스캔프로그램업데이트","업데이트가필요","업데이트필요","ca업데이트","업데이트팝업"],"to":["f-37","f-32"]},{"say":["세일즈올설치","세일즈올지원","세일즈올기기","ios17","안드로이드8"],"to":["f-38"]},{"say":["스테이지매니저","전체화면앱","확대축소","화면확대","화면축소"],"to":["f-39"]},{"say":["홈신규","홈서식","전자홈","인터넷신규","tv신규"],"to":["f-40"]},{"say":["환경설정","스캐너선택","스캔방식","저장소옵션","연속adf","=adf","=wia","스캔설정창","설정창띄우기"],"to":["f-42","f-01","f-21"]},{"say":["일반서식","문서스캔","일반스캐너","twain","wia"],"to":["f-42","f-01","f-21","f-15"]},{"say":["신분증스캐너","신분증스캔","최종테스트","장비등록확인"],"to":["f-27","f-43","e-120","e-130"]},{"say":["기본브라우저","기본브라우저설정","ie모드","iemode","익스플로러모드","인터넷익스플로러모드","ie모드페이지"],"to":["f-44","f-45"]},{"say":["설정초기화","원래대로설정","설정을기본값","기본값으로복원","설정이재설정","엣지초기화","크롬초기화","edge초기화","브라우저초기화"],"to":["f-45","f-44"]},{"say":["팝업메시지","팝업메세지","팝업창","별도팝업","메시지창","유효성검증"],"to":["f-27"]},{"say":["넘어가지지","넘어가지않","넘어가지가","화면에서넘어","로그인화면에서","로그인화면","다음화면","로그인후화면","로그인이안넘어"],"to":["f-46","f-44"]},{"say":["w2x","wex","=wex","더블유이엑스","읽어들이","읽어드리","경로를확인","chgplansmsauthpopup","xml파일"],"to":["f-20","f-29","f-45"]},{"say":["미등록","장비미등록","다른매장","다른판매점","다른가게","다른점포","미승낙","승낙안된","등록안된","등록이안"],"to":["e-242","e-243","e-251"]},{"say":["신규설치","재설치","다시설치","새로설치","설치다시","다시깔","새로깔","드라이버설치","에이전트설치","agent설치"],"to":["f-28","e-188"]},{"say":["신규계정","계정신청","계정만들","새계정"],"to":["f-10","f-24"]},{"say":["=서식","=일반","서류스캔","서류스캐너","종이서류","문서스캐너","문서용스캐너","복합기"],"to":["f-42","f-01"]},{"say":["모바일신분증","모바일id","모바일운전면허","모바일면허","1201","잘못된검증","검증요청","qr인증","큐알"],"to":["f-07"]},{"say":["=500","=502","network_err","networkerr","=network","네트워크오류","네트워크에러","통신오류","통신에러","서버오류","서버에러","500에러","502에러","badgateway","internalservererror"],"to":["f-47"]}],"schedule":{"open":"10:00","close":"19:00","lunchStart":"12:00","lunchEnd":"13:00","holidays":[{"d":"2026-12-25","n":"성탄절"},{"d":"2027-01-01","n":"신정"},{"d":"2027-02-06","n":"설날 연휴"},{"d":"2027-02-07","n":"설날"},{"d":"2027-02-08","n":"설날 연휴"},{"d":"2027-02-09","n":"설날 대체공휴일"},{"d":"2027-03-01","n":"삼일절"},{"d":"2027-05-01","n":"노동절"},{"d":"2027-05-03","n":"노동절 대체공휴일"},{"d":"2027-05-05","n":"어린이날"},{"d":"2027-05-13","n":"부처님오신날"},{"d":"2027-06-06","n":"현충일"},{"d":"2027-07-17","n":"제헌절"},{"d":"2027-07-19","n":"제헌절 대체공휴일"},{"d":"2027-08-15","n":"광복절"},{"d":"2027-08-16","n":"광복절 대체공휴일"},{"d":"2027-09-14","n":"추석 연휴"},{"d":"2027-09-15","n":"추석"},{"d":"2027-09-16","n":"추석 연휴"},{"d":"2027-10-03","n":"개천절"},{"d":"2027-10-04","n":"개천절 대체공휴일"},{"d":"2027-10-09","n":"한글날"},{"d":"2027-10-11","n":"한글날 대체공휴일"},{"d":"2027-12-25","n":"성탄절"},{"d":"2027-12-27","n":"성탄절 대체공휴일"}]},"top":[{"c":"최종테스트","t":"스캐너 최종테스트","q":"최종테스트"},{"c":"188","t":"스캐너 재설치 안내","q":"188"},{"c":"120","t":"스캐너 제어 실패","q":"120"},{"c":"130","t":"스캐너 장애 조치","q":"130"},{"c":"133","t":"고장 신고 해제 안내","q":"133"},{"c":"로그인","t":"로그인 문자가 안 와요","q":"로그인 문자가 안 와요"},{"c":"스캔","t":"스캔 창이 안 보여요","q":"스캔 창이 안 보여요"}],"notice":[],"links":[{"id":"l-nsmd","grp":"접속","name":"판매마당","desc":"판매마당 접속 주소예요. 주소가 다르게 입력돼 있으면 이 주소로 다시 접속해 주세요.","url":"https://nsmd.uplus.co.kr","go":"f-37"},{"id":"l-ict","grp":"접속","name":"ICT 마켓 (통신시장 유통질서 건전화)","desc":"스캐너 보안키 발급 · 장비등록 · 최종테스트를 하는 곳이에요.","path":"로그인 → 신분증 스캐너 → 장비등록 (보안키발급 · 장비등록 · 장비등록확인)","url":"https://ictmarket.or.kr:8443/main.do","go":"f-27"},{"id":"l-driver","grp":"설치 · 드라이버","name":"신분증스캐너 드라이버 · Agent 설치파일","desc":"ICT 마켓에서 내려받아요. 출처가 확실하지 않은 파일은 설치하지 마세요.","path":"ICT 마켓 → 신분증 스캐너 → 신분증 스캐너 안내 → 설치파일 다운로드 / Agent 설치파일 다운로드","url":"https://ictmarket.or.kr:8443/main.do","go":"f-28"},{"id":"l-cross","grp":"설치 · 드라이버","name":"U+ Cross Agent (스캔 프로그램)","desc":"판매마당 공지에서 안내한 설치 파일로 설치해 주세요. 백신 삭제나 보호 기능 변경은 직접 하지 마세요.","path":"판매마당 로그인 → 공지사항의 안내 설치 파일 (예: ‘신분증 공통 모듈 업데이트 설치하기’) 또는 초기화면 아래쪽 설치파일","url":"https://nsmd.uplus.co.kr","go":"f-29"},{"id":"l-salesall","grp":"설치 · 드라이버","name":"세일즈올 앱 설치","desc":"아이패드는 iOS 17.6 이상, 안드로이드는 8.0 이상에서 쓸 수 있어요.","url":"https://salesall.uplus.cool/download/AppDownload","go":"f-38"},{"id":"l-remote","grp":"원격지원 · 문의","name":"판매마당 원격지원","desc":"PC 화면을 함께 보며 해결해야 할 때","contact":"remote"}],"hot":[{"c":"120","t":"스캐너 제어 실패","id":"e-120"},{"c":"110","t":"연결 상태 불량","id":"e-110"},{"c":"130","t":"스캐너 장애 조치","id":"e-130"},{"c":"242","t":"장비 미등록","id":"e-242"},{"c":"W2X","t":"파일 읽기 실패","id":"f-20"}]};
+(function(){
+ var nj=document.getElementById('nojs');if(nj)nj.style.display='none';var ob=document.getElementById('goAsk');if(ob)ob.style.display='inline-flex';
+ var E=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var Q=document.getElementById('q'),M=document.getElementById('main'),X=document.getElementById('qx');
+ var APP_VER='38';
+ var ERR=[],FAQ=[],CT={},ALIAS=[],CMETA={rev:0,asof:''},NOTICE=[],NSTATE='loading',NSAMPLE=false,PH={};
+ var IDX=[],IDMAP={},SYNID=[],ALIASID=[],VOCAB={},VOCABL=[],DEEP=null,PENDA='';
+ var LINKS=[],HOT=[],PROG={};
+ var OPEN={},DONE={},SHOWCALL={},FLOW={},SYM={device:'',symptom:'',carrier:''};
+ /* ---------- 검색 ---------- */
+ function norm(s){return String(s||'').toLowerCase().replace(/[\s\u00a0·\-_/()\[\]{}.,:;!?'"~→>]/g,'')}
+ function toks(q){return String(q||'').toLowerCase().split(/[\s\u00a0,·\/]+/).filter(Boolean).map(function(t){return t.replace(/^(\d{1,3})(번째|번|오류|에러|코드)$/,'$1').replace(/^(오류|에러|코드)(\d{1,3})$/,'$2')})}
+ var JOSA=/(이|가|은|는|을|를|도|만|요|에서|으로|에|로)$/;
+ /* 말로 쓴 검색어 → 안내 연결 (안내 번호/질문은 바뀌어도 id로 연결돼요) */
+ var SYN=[
+  [/(스캐너|신분증|스캔너).*(안돼|안되|안됨|안잡|안읽|인식|연결|못(해|쓰|읽|잡|함)|작동|반응|고장|에러|오류|실패)|(안돼|안되|안됨|인식|연결|못(해|쓰|읽|잡|함)|작동|반응|고장|에러|오류|실패).*(스캐너|신분증스캔)/,["e-188", "e-120", "f-01", "f-21", "f-03", "f-16"]],
+  [/^(?!.*(이미지|사진|미리보기|결과)).*스캔.*(안뜨|안떠|안보|안열|안나|하얗|하얀|빈화면|먹통|화면)/,["f-06", "f-19", "f-21"]],
+  [/스캔.*(오류|에러|안돼|안되|안됨|실패)/,["f-15", "f-17", "f-21", "f-20"]],
+  [/로그인.*(문자|sms|인증|안와|안오|안옴|못받)|(문자|sms|인증번호).*(안와|안오|안옴|못받|안받)/,["f-23", "f-12"]],
+  [/로그인.*(안돼|안되|안됨|못(해|쓰|함)|불가|실패|오류|에러)/,["f-09", "f-24", "f-10", "f-08", "f-23"]],
+  [/^(문자|인증문자|인증번호|인증)$/,["f-23", "f-12"]],
+  [/(비밀번호|비번|패스워드)/,["f-09", "f-08"]],
+  [/(잠김|잠겼|잠금|잠긴)/,["f-24", "f-10"]],
+  [/(폐쇄|계정.*(없|삭제))/,["f-10"]],
+  [/(휴대폰|전화|핸드폰).*(번호).*(변경|바꾸|바꿔)|인증.*번호.*(변경|바꾸)/,["f-12"]],
+  [/(서류|전송).*(못받|안왔|안갔|확인|도착)|(대리점|거래처).*(못받|안왔)/,["f-05"]],
+  [/모바일.*(신분증|id)|잘못된검증|1201/,["f-07"]],
+  [/(결제|카드|현금|여신)/,["f-26"]],
+  [/알뜰|kp코드/,["f-11"]],
+  [/(pc|피씨|컴퓨터|날짜).*시간|시간.*(안맞|틀|유효)/,["e-191_192"]],
+  [/백신|runscan/,["f-17"]],
+  [/액티브|activex|kait/,["f-15", "f-18"]],
+  [/장애진단|진단프로그램/,["f-16"]],
+  /* v35 구어체·증상 */
+  [/^(?!.*(스캔창|스캔화면|일반서식|문서|로그인|세일즈|문자|인증)).*(먹통|인식불가|인식안|인식이안|인식못|빨간불|빨간색불|불이빨|빨간등|안읽혀|안읽힘|안읽어|안잡혀|안잡힘)/,["e-110","e-116","e-120","e-130"]],
+  [/^(안됨|안돼|안되요|안돼요|안되네|안되네요|안됩니다|먹통|고장|고장남|고장났어요)$/,["e-110","e-116","e-120","e-130"]],
+  [/^(신규|새로설치|처음설치)$/,["f-28","e-188"]]
+ ];
+
+ function synBoost(q){var nq=norm(q),b={};if(nq.length<2)return b;SYNID.forEach(function(r){if(r[0].test(nq))r[1].forEach(function(id,i){var v=46-i*3;if(!b[id]||b[id]<v)b[id]=v})});return b}
+ function aliasBoost(q){var nq=norm(q),b={};if(nq.length<2)return b;var T=toks(q).map(norm);ALIASID.forEach(function(a){var hit=a.say.some(function(p){return p.ex?T.indexOf(p.t)>=0:nq.indexOf(p.t)>=0});if(hit)a.to.forEach(function(id,i){var v=52-i*3;if(!b[id]||b[id]<v)b[id]=v})});return b}
+
+ /* ---------- 오타 보정 (한글 자모 단위) ---------- */
+ function jamo(s){var o=[];for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);if(c>=44032&&c<=55203){var x=c-44032;o.push(Math.floor(x/588));o.push(19+Math.floor((x%588)/28));var t=x%28;if(t)o.push(40+t)}else o.push(1000+c)}return o}
+ function lev(a,b,mx){var n=a.length,m=b.length;if(Math.abs(n-m)>mx)return mx+1;var p=[],i,j;for(j=0;j<=m;j++)p[j]=j;for(i=1;i<=n;i++){var cur=[i],lo=i;for(j=1;j<=m;j++){var v=Math.min(p[j]+1,cur[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));cur[j]=v;if(v<lo)lo=v}if(lo>mx)return mx+1;p=cur}return p[m]}
+ function buildVocab(){VOCAB={};IDX.forEach(function(it){var t=it.title+' '+it.body,w=t.match(/[가-힣]{2,}/g)||[];w.forEach(function(x){VOCAB[x]=(VOCAB[x]||0)+1;var st=x.replace(JOSA,'');if(st.length>=2&&st!==x)VOCAB[st]=(VOCAB[st]||0)+1})});VOCABL=Object.keys(VOCAB).map(function(w){return {w:w,j:jamo(w)}})}
+ function known(t){var nt=norm(t),st=nt.replace(JOSA,'');for(var i=0;i<IDX.length;i++){var a=IDX[i].all;if(a.indexOf(nt)>=0||(st.length>=2&&a.indexOf(st)>=0))return true}return false}
+ function correctQ(q){var T=String(q||'').split(/[\s\u00a0,·\/]+/).filter(Boolean),pairs=[],out=T.map(function(t){
+     if(!/^[가-힣]{2,}$/.test(t)||known(t))return t;
+     var base=t.replace(JOSA,''),tail=t.slice(base.length);if(base.length<2)base=t,tail='';
+     var jb=jamo(base),mx=jb.length<=4?1:2,best=null,bd=9,bf=0;
+     VOCABL.forEach(function(v){if(v.j[0]!==jb[0])return;var d=lev(jb,v.j,mx);if(d<=mx&&(d<bd||(d===bd&&VOCAB[v.w]>bf))){bd=d;best=v.w;bf=VOCAB[v.w]}});
+     if(best&&best!==base){pairs.push([t,best+tail]);return best+tail}return t});
+   return {changed:pairs.length>0,q:out.join(' '),pairs:pairs}}
+
+ function normPhrase(p){var ex=false;p=String(p||'').trim();if(p.charAt(0)==='='){ex=true;p=p.slice(1)}p=norm(p);return {t:p,ex:ex}}
+ function buildIndex(){IDX=[];IDMAP={};
+   ERR.forEach(function(e,i){var steps=stripTok(e.steps).join(' ');IDX.push({k:'e',i:i,id:e.id,code:e.code,title:e.title,body:steps,all:norm(e.code+' '+e.title+' '+steps+' 오류 신분증 스캐너 코드')});IDMAP[e.id]='e'+i});
+   FAQ.forEach(function(f,i){IDX.push({k:'f',i:i,id:f.id,code:'',title:f.q,body:stripTok(f.a.split('\n')).join('\n'),all:norm(f.cat+' '+f.q+' '+stripTok(f.a.split('\n')).join(' '))});IDMAP[f.id]='f'+i});
+   SYNID=SYN.map(function(r){return [r[0],r[1].map(function(x){return IDMAP[x]}).filter(Boolean)]});
+   ALIASID=ALIAS.map(function(a){return {say:(a.say||[]).map(normPhrase).filter(function(p){return p.t.length>=2}),to:(a.to||[]).map(function(x){return IDMAP[x]}).filter(Boolean)}}).filter(function(a){return a.say.length&&a.to.length});
+   buildVocab()}
+ var KNOWN={},KNOWNINIT=false;try{var kj=localStorage.getItem('phd_known');if(kj){KNOWN=JSON.parse(kj)||{};KNOWNINIT=true}}catch(x){}
+ function trackNew(){var ids=ERR.map(function(e){return e.id}).concat(FAQ.map(function(f){return f.id})),seed=!KNOWNINIT,t=todayKST(),ch=false;
+   ids.forEach(function(id){if(!(id in KNOWN)){KNOWN[id]=seed?'0':t;ch=true}});
+   if(ch||seed){try{localStorage.setItem('phd_known',JSON.stringify(KNOWN))}catch(x){}KNOWNINIT=true}}
+ function addedOf(o){if(!o)return '';if(o.added)return o.added;var d=KNOWN[o.id];return(d&&d!=='0')?d:''}
+ function applyContent(D){ERR=D.err;FAQ=D.faq;CT=D.contacts;ALIAS=D.alias||[];LINKS=D.links||[];if(D.hot&&D.hot.length)HOT=D.hot;CMETA={rev:+D.rev||0,asof:D.asof||''};var ps=D.schedule?parseSchedule(D.schedule):null;if(ps)SCH=ps;if(!SCH)SCH=parseSchedule({open:'10:00',close:'19:00',lunchStart:'12:00',lunchEnd:'13:00',holidays:[]});var fh=document.getElementById('ftHours');if(fh)fh.textContent=schedTxt();buildIndex();trackNew();if(CMETA.asof)setAsof(CMETA.asof);var vr=document.getElementById('ver');if(vr)vr.textContent='판매마당 도우미 v'+APP_VER+(CMETA.rev?' · 안내 자료 '+CMETA.rev+'판':'')}
+ function score(it,q){
+   var T=toks(q);if(!T.length)return 0;var nq=norm(q),s=0,miss=0;
+   T.forEach(function(t){var nt=norm(t);if(!nt)return;
+     if(/^\d{2,3}$/.test(nt)){ /* 숫자만 → 오류 코드 먼저 */
+       if(it.k==='e'&&it.code.split('/').indexOf(nt)>=0)s+=100;else if(it.k==='e'&&it.code.indexOf(nt)>=0)s+=30;
+       else if(new RegExp('(^|[^0-9])'+nt+'([^0-9]|$)').test(it.title+' '+it.body))s+=12;else miss++;return}
+     var nti=norm(it.title),cand=[nt],st=nt.replace(JOSA,''),got=0;if(st.length>=2&&st!==nt)cand.push(st);
+     cand.forEach(function(c){if(got)return;if(nti.indexOf(c)>=0)got=12;else if(it.all.indexOf(c)>=0)got=5});
+     if(got)s+=got;else miss++});
+   if(nq.length>=6&&norm(it.title).indexOf(nq)>=0)s+=40;
+   if(T.length>=1&&miss===T.length)return 0;
+   /* 긴 문장: 단어 일부만 맞아도 비슷한 순서로 */
+   return s-miss*2}
+ function searchRaw(q){var out=[],B=synBoost(q),A=aliasBoost(q);IDX.forEach(function(it){var k=it.k+it.i,s=score(it,q),b=Math.max(B[k]||0,A[k]||0);if(b>s)s=b;if(s>0)out.push({it:it,s:s})});out.sort(function(a,b){return b.s-a.s});return out.slice(0,12)}
+ function search(q){var R=searchRaw(q),c=correctQ(q);
+   if(c.changed&&(!R.length||R[0].s<30)){var R2=searchRaw(c.q);if(R2.length&&(!R.length||R2[0].s>R[0].s)){R2.note=c.pairs;R2.q2=c.q;return R2}}
+   R.q2=q;return R}
+ function hl(t,q){var T=toks(q).filter(function(x){return x.length>=1}),s=E(t);T.forEach(function(w){var re=new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');s=s.replace(re,'<mark>$1</mark>')});return s}
+ /* ---------- 친절한 답변 틀 (정중하고 담백) ---------- */
+ function greetErr(e){return '현재 해야 할 조치'}
+ function greetFaq(f){return '현재 해야 할 조치'}
+  var TOKRE=/^\[\[\s*([ef]-[\w]+)\s*\|\s*([^\]]+?)\s*\]\]$/;
+ function linkOf(s){var m=TOKRE.exec(String(s).trim());return m?{id:m[1],label:m[2]}:null}
+ function goBtn(lk,ind){if(!lk||!IDMAP[lk.id])return '';return '<div class="go'+(ind?' in':'')+'"><button type="button" class="btn nav" data-go="'+E(lk.id)+'">'+E(lk.label)+'</button></div>'}
+ function stripTok(lines){return lines.filter(function(x){return !TOKRE.test(String(x).trim())})}
+ function stepsHtml(arr){var out='',n=0;arr.forEach(function(s){var lk=linkOf(s);if(lk){out+=goBtn(lk,true);return}var ph=/^(먼저 해보기|계속 안 될 때|필요한 경우)\s*:\s*(.*)$/.exec(s);if(ph){out+='<h4 class="phase">'+E(ph[1])+'</h4>'+(ph[2]?'<div class="ft">'+E(ph[2])+'</div>':'');return}
+   var plain=/^(경로|조치|참고)\s*:/.test(s);
+   if(plain){out+='<div class="sub">'+E(s.replace(/→/g,' → '))+'</div>'}
+   else{n++;out+='<div class="stp"><span class="sn">'+n+'</span><div>'+E(s)+'</div></div>'}});return out}
+ function faqBody(a){var lines=a.split('\n').map(function(x){return x.trim()}).filter(Boolean),out='',buf=[];
+   var flush=function(){if(!buf.length)return;
+     var numbered=buf.length>1&&buf.every(function(l){return /^\d+[.)]/.test(l)||/^[-•*]/.test(l)});
+     if(numbered)out+='<ol class="st">'+buf.map(function(l){return '<li>'+E(l.replace(/^\d+[.)]\s*|^[-•*]\s*/,''))+'</li>'}).join('')+'</ol>';
+     else if(buf.length>1)out+='<ol class="st">'+buf.map(function(l){return '<li>'+E(l)+'</li>'}).join('')+'</ol>';
+     else out+='<div class="ft">'+E(buf[0])+'</div>';buf=[]};
+   lines.forEach(function(l){if(/^💡\s*핵심\s*:/.test(l)){flush();out+='<div class="keyline" role="note">'+E(l)+'</div>';return}var lk=linkOf(l),ph=/^(먼저 해보기|계속 안 될 때|필요한 경우)\s*:\s*(.*)$/.exec(l);if(lk){flush();out+=goBtn(lk,false)}else if(ph){flush();out+='<h4 class="phase">'+E(ph[1])+'</h4>'+(ph[2]?'<div class="ft">'+E(ph[2])+'</div>':'')}else if(/^참고\s*:/.test(l)){flush();out+='<div class="sub" style="margin-left:0">'+E(l)+'</div>'}else buf.push(l)});
+   flush();return out||'<div class="ft"></div>'}
+ function callBox(key){var c=CT[key]||CT.help;
+   return '<div class="call"><b>'+E(c.name)+'</b><small>'+E(c.for)+(hoursOf(key,c)?' · 운영 '+E(hoursOf(key,c)):'')+'</small><a class="tel" data-ck="'+E(key)+'" href="tel:'+E(c.tel.replace(/-/g,''))+'">전화 걸기 <span class="telnum">'+E(c.tel)+'</span></a></div>'}
+ function callBoxes(keys){var out='',done=false;keys.forEach(function(k){if(!done&&(k==='remote'||k==='help')){out+=offBox();done=true}out+=callBox(k)});return out}
+ function pickCalls(contact){return contact&&contact!=='help'&&contact!=='remote'?[contact,'remote','help']:['remote','help']}
+
+ /* 운영시간 · 점심시간 · 휴무일: content.json의 schedule 항목을 읽어요 (한국 시간 기준, 토·일은 항상 휴무) */
+ var SCH;
+ function hm(t){var m=/^([01]\d|2[0-3]):([0-5]\d)$/.exec(String(t||''));return m?(+m[1])*60+(+m[2]):-1}
+ function parseSchedule(x){try{
+   if(!x||typeof x!=='object')return null;
+   var o=hm(x.open),c=hm(x.close);if(o<0||c<0||o>=c)return null;
+   var ls=-1,le=-1;if(x.lunchStart||x.lunchEnd){ls=hm(x.lunchStart);le=hm(x.lunchEnd);if(ls<0||le<0||ls>=le||ls<o||le>c)return null}
+   var hol={},list=[];(Array.isArray(x.holidays)?x.holidays:[]).slice(0,400).forEach(function(h){if(h&&typeof h.d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(h.d)){hol[h.d]=1;list.push({d:h.d,n:typeof h.n==='string'?h.n.slice(0,30):''})}});
+   return {open:String(x.open),close:String(x.close),o:o,c:c,ls:ls,le:le,lunchStart:ls>=0?String(x.lunchStart):'',lunchEnd:le>=0?String(x.lunchEnd):'',hol:hol,list:list}}catch(e){return null}}
+ function schedTxt(){return '평일 '+SCH.open+'~'+SCH.close+(SCH.ls>=0?' (점심 '+SCH.lunchStart+'~'+SCH.lunchEnd+' 제외, 빨간 날 휴무)':' (빨간 날 휴무)')}
+ function hoursOf(k,c){return (k==='remote'||k==='help')?schedTxt():c.hours}
+ function kstNow(){var k=new Date(Date.now()+324e5);return {y:k.getUTCFullYear(),m:k.getUTCMonth()+1,d:k.getUTCDate(),min:k.getUTCHours()*60+k.getUTCMinutes()}}
+ function dkey(dt){var m=dt.getUTCMonth()+1,d=dt.getUTCDate();return dt.getUTCFullYear()+'-'+(m<10?'0':'')+m+'-'+(d<10?'0':'')+d}
+ function isWork(dt){var w=dt.getUTCDay();return !(w===0||w===6||SCH.hol[dkey(dt)])}
+ function csStatus(){var n=kstNow(),t=new Date(Date.UTC(n.y,n.m-1,n.d)),wk=isWork(t);
+   if(wk&&SCH.ls>=0&&n.min>=SCH.ls&&n.min<SCH.le)return {open:false,why:'lunch'};
+   if(wk&&n.min>=SCH.o&&n.min<SCH.c)return {open:true};
+   if(wk&&n.min<SCH.o)return {open:false,why:'before'};
+   var nx=t,c=0;do{nx=new Date(nx.getTime()+864e5);c++}while(!isWork(nx)&&c<400);
+   return {open:false,why:wk?'after':'off',next:nx}}
+ function dayLabel(dt){return (dt.getUTCMonth()+1)+'월 '+dt.getUTCDate()+'일('+['일','월','화','수','목','금','토'][dt.getUTCDay()]+')'}
+ function offBox(){var st=csStatus();if(st.open)return '';
+   if(st.why==='lunch')return '<div class="card notice" style="margin:10px 0 0"><b>지금은 점심시간이에요</b><br><span style="font-size:.92em">원격지원·전화 상담은 점심시간('+SCH.lunchStart+'~'+SCH.lunchEnd+')에 쉬어요. '+SCH.lunchEnd+'부터 다시 운영해요. 운영시간에 다시 연락 부탁드립니다.</span></div>';
+   var t=st.why==='off'?'오늘은 쉬는 날이에요':'지금은 운영시간이 아니에요',
+       n=st.why==='before'?'오늘 '+SCH.open+'부터 운영해요.':'다음 운영일은 '+dayLabel(st.next)+' '+SCH.open+'이에요.';
+   return '<div class="card notice" style="margin:10px 0 0"><b>'+t+'</b><br><span style="font-size:.92em">원격지원·전화 상담은 평일 '+SCH.open+'~'+SCH.close+(SCH.ls>=0?'(점심시간 '+SCH.lunchStart+'~'+SCH.lunchEnd+' 제외)':'')+'에 운영하고, 빨간 날은 쉬어요. '+n+' 운영시간에 다시 연락 부탁드립니다.</span></div>'}
+ function shareBtn(id){return isWeb()?'<div class="shr"><button type="button" class="btn sh" data-share="'+id+'">🔗 이 안내 링크 보내기</button></div>':''}
+ function shareUrl(id){var it=null,k=String(id).charAt(0),i=+String(id).slice(1),o=k==='e'?ERR[i]:FAQ[i];return o?location.origin+location.pathname+'?a='+encodeURIComponent(o.id):''}
+ function doShare(btn){var id=btn.dataset.share,url=shareUrl(id);if(!url)return;var tt=itemTitle(id),orig=btn.textContent;
+   var done=function(){btn.textContent='링크를 복사했어요';setTimeout(function(){btn.textContent=orig},1500)};
+   var copy=function(){var a=document.createElement('textarea');a.value=url;a.style.cssText='position:fixed;left:-9999px';document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy')}catch(x){}a.remove();if(ok){done()}else if(navigator.clipboard){navigator.clipboard.writeText(url).then(done,function(){})}};
+   logEv('share',Q.value.trim(),tt);
+   if(navigator.share){navigator.share({title:'판매마당 도우미',text:'[판매마당 도우미] '+tt,url:url}).catch(function(e){if(!e||e.name!=='AbortError')copy()})}else copy()}
+ function isSales(id){var k=String(id).charAt(0),i=+String(id).slice(1);return k==='f'&&!!FAQ[i]&&FAQ[i].cat===SALESCAT}
+ function salesNote(it){if(!it||it.k!=='f'||!FAQ[it.i]||FAQ[it.i].cat!==SALESCAT)return '';return '<div class="note" style="margin:10px 0 0"><b>세일즈올 상세 문의는 ITSM 시스템으로 해 주세요.</b><br>이 도우미에는 일부 안내만 있어요. 여기에 없는 내용이나 자세한 문의는 ITSM 시스템을 통해 접수해 주세요.</div>'}
+ function feedback(id,contact){
+   if(DONE[id]==='ok')return '<p class="thx">해결되셨다니 다행이에요. 감사합니다. 😊</p>';
+   var h='<div class="fb"><button type="button" class="btn success" data-ok="'+id+'">해결됐어요</button><button type="button" class="btn primary" data-no="'+id+'">해봤는데 안 돼요</button></div>';
+   if(SHOWCALL[id]&&isSales(id))h+='<p class="ft" style="margin:10px 0 0">안내대로 해도 안 되셨군요. 세일즈올 관련 문의는 <b>ITSM 시스템</b>으로 접수해 주세요.</p>';else if(SHOWCALL[id]==='chk')h+='<p class="ft" style="margin:10px 0 0">안내대로 해도 안 되셨군요. 연락하시기 전에 아래 3가지만 먼저 해 보세요.</p>'+sumBlock(id,'<button type="button" class="btn secondary" data-callnow="'+id+'">그래도 안 돼요 · 연락처 보기</button>');else if(SHOWCALL[id])h+='<p class="ft" style="margin:10px 0 0">안내대로 해도 안 되셨군요. 아래 번호로 연락해 주시면 도와 드릴게요.</p>'+preCall(id)+callBoxes(pickCalls(contact))+'<p class="ft" style="font-size:.86em;color:var(--mut);margin:8px 0 0">연결이 안 되면 잠시 후 다시 걸어 주세요.</p>'+sumBlock(id);return h}
+ function isNew(d){if(!d)return false;var p=String(d).split('-');if(p.length<3)return false;var t=new Date(+p[0],+p[1]-1,+p[2]).getTime(),n=Date.now(),df=(n-t)/864e5;return df>=-1&&df<8}
+ function newTag(d){return isNew(d)?'<span class="new">NEW</span>':''}
+ var ASOF='',ae=document.getElementById('asof'),loadedEl=document.getElementById('loaded');function setAsof(v){v=String(v||'');if(!v||v<ASOF)return;ASOF=v;if(ae)ae.textContent='자료 기준 '+v.replace(/-/g,'.')}function markLoaded(){if(loadedEl)loadedEl.textContent='마지막 자료 불러온 시각: '+stampKST()}setAsof(DATA.asof);applyContent(DATA);var vr=document.getElementById('ver');if(vr)vr.textContent='판매마당 도우미 v'+APP_VER+(CMETA.rev?' · 안내 자료 '+CMETA.rev+'판':'');
+ function standalone(){try{return (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(x){return false}}
+ var UA=navigator.userAgent||'';
+ var IOS=/iphone|ipad|ipod/i.test(UA)||(/Macintosh/.test(UA)&&(navigator.maxTouchPoints||0)>1);
+ var DESKTOP=!IOS&&!/Android|Mobile/i.test(UA);
+ var EDGE=/Edg\//.test(UA);
+ var INAPP=/KAKAOTALK/i.test(UA)?'kakao':(/NAVER\(inapp/i.test(UA)?'naver':(/FBAN|FBAV|Instagram|Line\//i.test(UA)?'other':''));
+ var DEFER=null;
+ var HIDEGD=false;try{HIDEGD=localStorage.getItem('phd_a2hs')==='1'}catch(x){}
+ function guideSteps(){
+   if(IOS)return '<div class="gd"><h3>아이폰 · 아이패드 (사파리)</h3><ol><li>화면 아래의 <b>공유 버튼</b>(네모에 위쪽 화살표)을 눌러 주세요.</li><li><b>홈 화면에 추가</b>를 눌러 주세요.</li><li>오른쪽 위의 <b>추가</b>를 눌러 주세요.</li></ol></div>';
+   if(DESKTOP)return EDGE?
+     '<div class="gd"><h3>컴퓨터 (엣지)</h3><ol><li>주소창 오른쪽에 <b>앱 사용 가능</b> 아이콘이 보이면 눌러서 <b>설치</b>를 눌러 주세요.</li><li>아이콘이 안 보이면 오른쪽 위 <b>점 세 개(···)</b> → <b>앱</b> → <b>이 사이트를 앱으로 설치</b>를 눌러 주세요.</li><li>설치가 끝나면 바탕화면이나 작업표시줄에 아이콘을 만들 수 있어요.</li></ol></div>':
+     '<div class="gd"><h3>컴퓨터 (크롬)</h3><ol><li>주소창 오른쪽에 <b>설치</b> 아이콘이 보이면 눌러 주세요.</li><li>아이콘이 안 보이면 오른쪽 위 <b>점 세 개(⋮)</b> → <b>저장 및 공유</b> → <b>페이지를 앱으로 설치</b>를 눌러 주세요.</li><li>설치가 끝나면 바탕화면이나 작업표시줄에 아이콘을 만들 수 있어요.</li></ol></div>';
+   return '<div class="gd"><h3>안드로이드 (크롬)</h3><ol><li>화면 오른쪽 위의 <b>점 세 개(⋮)</b>를 눌러 주세요.</li><li><b>홈 화면에 추가</b>(또는 <b>앱 설치</b>)를 눌러 주세요.</li><li><b>추가</b>를 누르면 바탕화면에 아이콘이 생겨요.</li></ol></div>'}
+ function guideNote(){return DESKTOP?
+   '<p class="ft" style="font-size:.86em;color:var(--mut);margin:8px 0 0">메뉴 이름은 프로그램 버전에 따라 조금 달라요. 설치가 어렵다면 <b>Ctrl + D</b>를 눌러 즐겨찾기에 추가해 두셔도 돼요.</p>':
+   '<p class="ft" style="font-size:.86em;color:var(--mut);margin:8px 0 0">주소(링크)로 접속한 화면에서 해 주세요. 메신저나 메일 안에서 열었다면 먼저 크롬·사파리로 열어 주세요. 한 번 추가하면 다음부터는 아이콘만 누르면 돼요.</p>'}
+ function instBtn(){return DEFER?'<button type="button" class="btn primary" data-inst="1">'+(DESKTOP?'💻':'📲')+' 지금 설치하기</button>':''}
+ function inappBox(){var nm={kakao:'카카오톡',naver:'네이버 앱',other:'이 앱'}[INAPP]||'이 앱',url=location.origin+location.pathname;
+   var op=INAPP==='kakao'?'<div class="fb"><a class="btn primary" href="kakaotalk://web/openExternal?url='+encodeURIComponent(url)+'">다른 브라우저로 열기</a></div>':'';
+   return '<div class="a2 inapp"><b>⚠ '+nm+' 안에서 열려 있어요</b><div class="ft" style="margin:4px 0 0">이 화면에서는 <b>홈 화면에 추가</b>가 안 돼요. 크롬이나 사파리 같은 일반 브라우저로 다시 열어 주세요.</div>'+op+
+     '<div class="gd"><h3>'+(op?'버튼이 안 되면':'이렇게 해 주세요')+'</h3><ol><li>화면의 <b>점 세 개(⋮)</b>나 <b>공유 버튼</b>을 눌러 주세요.</li><li><b>다른 브라우저로 열기</b>(또는 <b>Safari로 열기</b>)를 눌러 주세요.</li><li>열린 화면에서 <b>홈 화면에 추가</b>를 해 주세요.</li></ol></div></div>'}
+ var GDOPEN=false;
+ function isWeb(){return /^https?:$/.test(location.protocol)}
+ function a2hsCard(){if(standalone()||!isWeb())return '';if(INAPP)return inappBox();if(HIDEGD||!FSCHOSEN)return '';
+   return '<div class="a2"><b>'+(DESKTOP?'💻 바탕화면 아이콘으로 쓰세요':'📲 앱처럼 쓰세요')+'</b><div class="ft" style="margin:4px 0 0">'+(DESKTOP?'설치하면 아이콘 한 번으로 바로 열려요.':'홈 화면에 추가하면 아이콘 한 번으로 바로 열려요.')+'</div>'+(GDOPEN?guideSteps()+guideNote():'')+'<div class="fb">'+instBtn()+'<button type="button" class="btn nav" data-gd="toggle">'+(GDOPEN?'접기':'방법 보기')+'</button><button type="button" class="btn secondary" data-gd="hide">다음에 할게요</button></div></div>'}
+ function guideView(){var t=DESKTOP?'앱으로 설치하기 (바탕화면 아이콘)':'앱처럼 쓰기 (홈 화면에 추가)';
+   if(isWeb()&&INAPP&&!standalone())return '<h2>'+t+'</h2>'+inappBox();
+   return '<h2>'+t+'</h2><div class="card">'+(!isWeb()?'<div class="ft" style="margin:0"><b>지금은 파일로 열려 있어서 '+(DESKTOP?'설치':'홈 화면에 추가')+'할 수 없어요.</b><br>'+(DESKTOP?'설치':'홈 화면 추가')+'는 <b>인터넷 주소(https://…)</b>로 접속했을 때만 가능해요.</div>':standalone()?'<div class="ft" style="margin:0">이미 아이콘으로 열고 계세요. 👍</div>':'<div class="ft" style="margin:0 0 4px">'+(DESKTOP?'설치하면 주소를 다시 입력하지 않아도 아이콘 한 번으로 열 수 있어요.':'홈 화면에 추가하면 주소를 다시 입력하지 않아도 아이콘 한 번으로 열 수 있어요.')+'</div>'+(DEFER?'<div class="fb" style="margin:8px 0">'+instBtn()+'</div>':'')+guideSteps()+guideNote())+'</div>'}
+ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();DEFER=e;if(!Q.value.trim()&&(VIEW==='home'||VIEW==='gd'))render()});
+ window.addEventListener('appinstalled',function(){DEFER=null;HIDEGD=true;try{localStorage.setItem('phd_a2hs','1')}catch(x){}if(!Q.value.trim()&&(VIEW==='home'||VIEW==='gd'))render()});
+ /* ---------- 기록(검색어·선택): GoatCounter ---------- */
+ var NHT=null;
+ function pad2(n){return (n<10?'0':'')+n}
+ function todayKST(){var n=kstNow();return n.y+'-'+pad2(n.m)+'-'+pad2(n.d)}
+ function stampKST(){var n=kstNow();return todayKST()+' '+pad2(Math.floor(n.min/60))+':'+pad2(n.min%60)}
+ /* v27 사용 통계(GoatCounter): 앱에서는 안내 번호와 버튼 동작만 보내요. 검색어·안내 제목·주소는 보내지 않아요.
+   · step-e-110-power (이 조치를 했어요) · step-e-110-final (최종테스트를 했어요) · step-e-130-code (사전승낙코드를 확인했어요)
+   · notyet-e-110 (아직 안 돼요) · carrier-e-130-all (다른 통신사 선택)
+   · call-e-110-remote (전화 걸기 · 어느 안내에서 어느 연락처를 눌렀는지만 보내고 전화번호는 보내지 않아요 · 연락처 화면은 call-ct-remote)
+   · notice-n-20261202-1 (공지를 눌러 펼침 · 공지 번호만 보내고 제목·본문은 보내지 않아요 · 같은 화면에서 같은 공지는 한 번만)
+     · open-f-27 (안내가 열림) · solved-f-27 (해결됐어요) · unsolved-f-27 (해봤는데 안 돼요) · share-f-27 (링크 보내기)
+   · 같은 화면에서 같은 안내·같은 버튼은 한 번만 보내요(다시 열면 다시 기록) */
+ var STAT_SENT={},STAT_DEV={};try{STAT_DEV=JSON.parse(localStorage.getItem('phd_stat')||'{}')||{}}catch(x){STAT_DEV={}}
+ function statId(x){var k=String(x||'');if(/^[ef]-[\w]+$/.test(k))return k;if(/^[ef]\d+$/.test(k)){var o=k.charAt(0)==='e'?ERR[+k.slice(1)]:FAQ[+k.slice(1)];return o?o.id:''}
+   var hit='';IDX.forEach(function(it){if(!hit&&(it.title===k||(it.k==='e'&&(it.code+' '+it.title)===k)))hit=it.id});return hit}
+ var STAT_Q=[],STAT_T=null,STAT_TRY=0;
+ function statReady(){return !!(window.goatcounter&&typeof window.goatcounter.count==='function')}
+ var GC_URL='https://panmaemadang-helper.goatcounter.com/count';
+ function statPixel(n){try{var i=new Image();i.src=GC_URL+'?p='+encodeURIComponent(n)+'&t='+encodeURIComponent(n)+'&e=true&rnd='+Math.random().toString(36).slice(2)}catch(x){}}
+ function statFlush(){if(!statReady()){if(++STAT_TRY<40)STAT_T=setTimeout(statFlush,250);else{STAT_T=null;while(STAT_Q.length)statPixel(STAT_Q.shift())}return}
+   STAT_T=null;while(STAT_Q.length){var n=STAT_Q.shift();try{window.goatcounter.count({path:n,title:n,event:true})}catch(x){}}}
+ function statSend(name){if(!isWeb())return;STAT_Q.push(name);if(!STAT_T){STAT_TRY=0;statFlush()}try{vsNote(name)}catch(x){}}
+ function logEv(kind,q,what){var id=statId(what);if(!id)return;var nm;
+   if(kind==='open')nm='open-'+id;else if(kind==='solved')nm='solved-'+id;else if(kind==='still')nm='unsolved-'+id;else if(kind==='share')nm='share-'+id;else return;
+   if(STAT_SENT[nm])return;STAT_SENT[nm]=1;
+   statSend(nm)}
+ function logBtn(kind,id,v){var k=statId(id);if(!k)return;var nm=kind+'-'+k+(v?'-'+String(v).replace(/[^\w]/g,''):'');if(STAT_SENT[nm])return;STAT_SENT[nm]=1;statSend(nm)}
+ function logNotice(id){var k=String(id||'').replace(/[^\w-]/g,'').slice(0,60);if(!k)return;var nm='notice-'+k;if(STAT_SENT[nm])return;STAT_SENT[nm]=1;statSend(nm)}
+ function schedNoHit(q){clearTimeout(NHT);if(q.length<2)return;NHT=setTimeout(function(){if(Q.value.trim()===q)logEv('nohit',q,'')},1800)}
+ /* v32 사용 흐름 측정(GoatCounter) — 팀장님 보고용 '진입 · 유효사용자 · 검색어'
+   · 방문(visit) = 페이지를 연 때부터. 30분 넘게 다른 화면에 있다가 돌아오면 새 방문으로 봐요.
+   · visit-enter (진입) · visit-app (아이콘/앱으로 진입)
+   · visit-c1 ~ visit-c10 (이 방문에서 버튼을 N번 이상 누름, 각 1번만) → 인당 클릭 수 · 평균 클릭
+   · visit-t10 · t30 · t60 · t120 · t300 (화면을 보고 있던 시간이 N초를 넘김, 각 1번만)
+   · visit-engaged (1번 이상 누르거나 10초 이상 머묾) → 진입 - engaged = 바로 나간 사람(이탈)
+   · visit-valid (유효사용자: 3번 이상 누름, 또는 안내를 열고 30초 이상 머묾)
+   · visit-search (이 방문에서 검색을 1번 이상) · visit-solved (해결됐어요) · visit-unsolved (해봤는데 안 돼요) · visit-call (전화·번호 복사)
+   · search-hit-검색어 (결과가 있던 검색) · search-zero-검색어 (결과가 없던 검색)
+     직접 입력한 검색만, 입력을 멈추고 1.5초가 지나거나 [검색]·Enter를 누른 때 기록 · 같은 방문에서 같은 검색어는 한 번만 · 앞 50자까지
+   · 아래 버튼은 클릭 수에서 빼요: 글자 크기, 처음 글자 크기 고르기, 앱 설치 안내, 새 버전 받기, 카테고리 접기·펼치기
+     · v34: catopen (카테고리 펼침, 방문당 1번) · cat-ID / cat-DOC / cat-LOGIN / cat-SALE / cat-PAY (카테고리 칩 클릭, 방문당 각 1번) */
+ var VS=null,VS_HID=0,VS_GAP=30*60*1000,VS_T=[10,30,60,120,300];
+ function vsFire(k){if(!VS||VS.f[k])return;VS.f[k]=1;statSend('visit-'+k)}
+ function vsCheck(){if(!VS)return;if(VS.n>=1||VS.t>=10)vsFire('engaged');if(VS.n>=3||(VS.op&&VS.t>=30))vsFire('valid')}
+ function vsStart(){if(!isWeb())return;VS={n:0,t:0,op:false,f:{},sq:{}};vsFire('enter');if(standalone())vsFire('app')}
+ function vsNote(nm){if(!VS||/^(visit|search)-/.test(nm))return;
+   if(/^open-/.test(nm)){VS.op=true;vsCheck()}else if(/^solved-/.test(nm))vsFire('solved');else if(/^unsolved-/.test(nm))vsFire('unsolved');else if(/^call-/.test(nm))vsFire('call')}
+ document.addEventListener('click',function(e){if(!VS)return;var b=e.target&&e.target.closest&&e.target.closest('button,a');if(!b||b.disabled)return;
+   if(b.id==='fz'||b.id==='refreshApp'||b.hasAttribute('data-fs')||b.hasAttribute('data-gd')||b.hasAttribute('data-catt'))return;
+   VS.n++;if(VS.n<=10)vsFire('c'+VS.n);vsCheck()},true);
+ setInterval(function(){if(!VS||document.visibilityState!=='visible')return;VS.t++;VS_T.forEach(function(s){if(VS.t>=s)vsFire('t'+s)});vsCheck()},1000);
+ document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){VS_HID=Date.now();return}if(VS_HID&&Date.now()-VS_HID>=VS_GAP)vsStart();VS_HID=0});
+ /* 검색어: 사용자가 직접 입력한 검색만 (안내 링크·분류 버튼으로 바뀐 검색창은 빼요) */
+ var SQ_TYPED='',SQ_T=null,SQ_NOW=false;
+ /* v36 : 클립보드에서 섞여 들어오는 HTML 주석·암호화 태그(예: <!--ENCRYPTED_CLIPDATA-->) 제거 */
+   var TAGRE=/<!--|-->|<\/?[a-z!][^>]*>|ENCRYPTED|CLIPDATA/i;
+   function cleanTag(s){return String(s||'').replace(/<!--[\s\S]*?-->/g,' ').replace(/<!--[\s\S]*$/,' ').replace(/<\/?[a-z!][^>]*>/gi,' ').replace(/[\w-]*ENCRYPTED[\w-]*/gi,' ').replace(/[\w-]*CLIPDATA[\w-]*/gi,' ').replace(/-->|<|>/g,' ').replace(/\s+/g,' ')}
+   function sqTerm(q){return cleanTag(q).trim().slice(0,50)}
+ function sqSend(q,hit){if(!VS)return;var t=sqTerm(q);if(t.length<2)return;var k=(hit?'hit':'zero')+'|'+t;if(VS.sq[k])return;VS.sq[k]=1;vsFire('search');statSend('search-'+(hit?'hit':'zero')+'-'+t)}
+ function schedSearch(q,hit){clearTimeout(SQ_T);if(!VS||q!==sqTerm(SQ_TYPED)||q.length<2)return;if(SQ_NOW){SQ_NOW=false;sqSend(q,hit);return}
+   SQ_T=setTimeout(function(){if(Q.value.trim()===q||sqTerm(Q.value)===q)sqSend(q,hit)},1500)}
+
+ var OPT=null;
+ function schedOpen(q,ids){clearTimeout(OPT);if(!ids.length||q.length<1)return;OPT=setTimeout(function(){if(Q.value.trim()===q&&VIEW==='res')ids.forEach(function(id){logEv('open',q,itemTitle(id));noteRecent(stableOf(id))})},1500)}
+ function itemTitle(id){var k=String(id).charAt(0),i=+String(id).slice(1);if(k==='e'&&ERR[i])return ERR[i].code+' '+ERR[i].title;if(k==='f'&&FAQ[i])return FAQ[i].q;return String(id)}
+
+ /* ---------- 글자 크기(처음 접속 시 선택 · 기억) ---------- */
+ var FS=0,FSCHOSEN=false;try{var fv=localStorage.getItem('phd_fs');if(fv!==null){FS=Math.min(2,Math.max(0,+fv||0));FSCHOSEN=true}}catch(x){}
+ function applyFS(){document.body.classList.toggle('big',FS===1);document.body.classList.toggle('xl',FS===2);var b=document.getElementById('fz');b.textContent='글자';b.setAttribute('aria-label','글자 크기: '+['보통','크게','아주 크게'][FS]+' (누르면 변경)');b.setAttribute('aria-pressed',FS>0?'true':'false')}
+ function saveFS(){FSCHOSEN=true;try{localStorage.setItem('phd_fs',String(FS))}catch(x){}}
+ function fsCard(){if(FSCHOSEN)return '';return '<div class="fsp"><b>처음 글자 크기</b><div class="fsb"><button type="button" data-fs="0" style="font-size:18px">보통</button><button type="button" data-fs="1" style="font-size:21px">크게</button><button type="button" data-fs="2" style="font-size:22px">아주 크게</button></div></div>'}
+
+ /* ---------- 전화 걸기 전 확인 ---------- */
+ var SCANCODES=['116','120','114','171','188','130','133'];
+ function preCall(id){var k=id?String(id).charAt(0):'',i=+String(id).slice(1),code='',scan=false;
+   if(k==='e'&&ERR[i]){code=ERR[i].code;scan=code.split('/').some(function(c){return SCANCODES.indexOf(c)>=0})}
+   else if(k==='f'&&FAQ[i]){scan=(FAQ[i].cat==='신분증스캐너'||FAQ[i].cat==='문서스캐너')}
+   return '<div class="pre"><b>전화하시기 전에 확인해 주세요</b><ul><li>가능하면 <b>PC 앞</b>에서 전화해 주세요.</li><li>화면에 나온 <b>오류 번호나 문구</b>를 그대로 말씀해 주세요'+(code?' (예: '+E(code.split('/')[0])+'번 오류)':'')+'.</li>'+(scan?'<li>스캐너 문제라면 <b>전원 선과 USB 연결</b>을 한 번 확인해 주세요.</li>':'')+'</ul></div>'}
+
+ /* ---------- 공지(notices.json) · 사진(photos.json) 불러오기 ---------- */
+ function loadNotices(){
+   var fb=function(){if(!isWeb()){NOTICE=DATA.notice||[];NSAMPLE=NOTICE.length>0;NSTATE='ok'}else if(NSTATE!=='ok'){NSTATE='fail'}if(VIEW==='home'&&!Q.value.trim())render()};
+   if(!window.fetch){fb();return}
+   fetch('notices.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+     var t=todayKST();NOTICE=(j.notices||[]).filter(function(n){return n&&n.title&&(!n.end||String(n.end)>=t)}).map(function(n,i){n.id=n.id||('n'+(i+1));return n});
+     NSAMPLE=!!j.sample;NSTATE='ok';if(j.asof)setAsof(j.asof);if(VIEW==='home'&&!Q.value.trim())render()}).catch(fb)}
+ var TOP=null;
+ function loadTop(){if(!window.fetch||!isWeb())return;
+   fetch('top.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var h5=((j&&j.hot)||[]).filter(function(x){return x&&typeof x.c==='string'&&typeof x.t==='string'&&/^[ef]-\w+$/.test(x.id||'')&&IDMAP[x.id]}).slice(0,5);if(h5.length){HOT=h5;if(VIEW==='home'&&!Q.value.trim())render()}var a=(j&&j.tiles)||[];a=a.filter(function(x){return x&&typeof x.c==='string'&&typeof x.t==='string'&&typeof x.q==='string'&&x.q}).slice(0,7);if(a.length){TOP=a;if(VIEW==='home'&&!Q.value.trim())render()}}).catch(function(){})}
+ function loadPhotos(){if(!window.fetch||!isWeb())return;
+   fetch('photos.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){PH=(j&&j.photos)||{};if(VIEW==='res'&&Q.value.trim())render()}).catch(function(){})}
+ function photosFor(it){var out=[],k,own=(it.k==='e'?ERR[it.i]:FAQ[it.i]);if(own&&own.id&&PH[own.id])return PH[own.id];
+   if(it.k==='e'){var c=ERR[it.i].code,parts=c.split('/');if(PH[c])return PH[c];parts.forEach(function(p){if(PH[p])out=out.concat(PH[p])});return out}
+   var q=FAQ[it.i].q;for(k in PH){if(k.indexOf('faq:')===0&&q.indexOf(k.slice(4))===0)return PH[k]}return out}
+ function photoHtml(it){var L=photosFor(it);if(!L||!L.length)return '';
+   var f=L.map(function(p){var src=String((p&&p.src)||'');if(!/^img\/[\w\-.\/가-힣]+$/.test(src))return '';
+     return '<figure><button type="button" data-zoom="'+E(src)+'" aria-label="사진 크게 보기"><img src="'+E(src)+'" alt="'+E(p.cap||'안내 사진')+'" loading="lazy"></button>'+(p.cap?'<figcaption>'+E(p.cap)+'</figcaption>':'')+'</figure>'}).join('');
+   return f?'<h4 class="ref-title">참고 사진</h4><div class="ph">'+f+'</div>':''}
+ var LB=document.getElementById('lb'),LBI=document.getElementById('lbi');
+ M.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'){var f=t.closest('figure');if(f)f.style.display='none'}},true);
+ function openLB(src){LBI.src=src;LB.hidden=false;try{history.pushState({phd:2},'')}catch(x){}}
+ LB.addEventListener('click',function(){if(history.state&&history.state.phd===2){history.back()}else{LB.hidden=true;LBI.removeAttribute('src')}});
+
+ /* ---------- 안 읽은 공지 ---------- */
+ var SEEN={};try{SEEN=JSON.parse(localStorage.getItem('phd_seen')||'{}')||{}}catch(x){}
+ function nkey(n){return String(n.date||'')+'|'+String(n.title||'')}
+ function isUnread(n){return !SEEN[nkey(n)]}
+ function unreadN(){var c=0;NOTICE.forEach(function(n){if(isUnread(n))c++});return c}
+ function saveSeen(){try{var ks=Object.keys(SEEN);if(ks.length>200){ks.slice(0,ks.length-200).forEach(function(k){delete SEEN[k]})}localStorage.setItem('phd_seen',JSON.stringify(SEEN))}catch(x){}}
+ function markSeen(n){if(n&&isUnread(n)){SEEN[nkey(n)]=1;saveSeen()}}
+ var LASTU=-1;
+ function updAsk(){var b=document.getElementById('goAsk');if(!b)return;var st=csStatus(),sm=b.querySelector('.ask-s');var lunch=(st.why==='lunch');if(sm){sm.hidden=!!st.open;sm.textContent=lunch?'점심시간':'쉬는 시간'}b.setAttribute('aria-label',st.open?'문의 연락처':(lunch?'문의 연락처 (지금은 점심시간)':'문의 연락처 (지금은 쉬는 시간)'))}
+ function updUnread(){var u=unreadN(),gh=document.getElementById('goHome'),home=(VIEW==='home'&&!Q.value.trim());
+   if(gh){gh.innerHTML='홈'+(u>0&&!home?'<span class="bdg" aria-hidden="true">'+u+'</span>':'');gh.setAttribute('aria-label',u>0?'홈 (안 읽은 공지 '+u+'건)':'홈')}
+   if(u!==LASTU){LASTU=u;document.title=(u>0?'('+u+') ':'')+'판매마당 도우미';
+     try{if(navigator.setAppBadge){if(u>0)navigator.setAppBadge(u).catch(function(){});else navigator.clearAppBadge().catch(function(){})}}catch(x){}}}
+
+ /* ---------- 링크로 바로 열기 (?a=안내id · ?q=검색어) ---------- */
+ function readLink(){var sp;try{sp=new URLSearchParams(location.search)}catch(x){return}var a=sp.get('a'),q=sp.get('q');
+   if(a&&/^[ef]-[\w]+$/.test(a)){PENDA=a;openDeep(a)}else if(q){Q.value=String(q).slice(0,60)}
+   if(TAGRE.test(Q.value))Q.value=cleanTag(Q.value).trim();
+     if((a||q)&&window.history&&history.replaceState){try{history.replaceState(null,'',location.pathname)}catch(x){}}}
+ var RET=null,RS=[],LISTQ='',CURAUTO='';
+ function shortT(id){var k=IDMAP[id];if(!k)return '이전';var o=k.charAt(0)==='e'?ERR[+k.slice(1)]:FAQ[+k.slice(1)];if(!o)return '이전';var t=k.charAt(0)==='e'?o.code.split('/')[0]+'번 오류':String(o.q||'');return t.length>20?t.slice(0,20)+'…':t}
+ function goTo(id){if(!IDMAP[id])return;var q=Q.value.trim(),cur;
+   if(DEEP&&IDMAP[DEEP])cur={deep:DEEP,q:q,cat:'',lbl:'‘'+shortT(DEEP)+'’ 안내로'};
+   else if(CURAUTO&&IDMAP[CURAUTO])cur={deep:CURAUTO,q:q,cat:'',lbl:'‘'+shortT(CURAUTO)+'’ 안내로'};
+   else if(VIEW==='cat')cur={deep:'',q:'',cat:CAT,lbl:'‘'+CAT+'’ 목록으로'};
+   else if(q)cur={deep:'',q:q,cat:'',lbl:'‘'+(q.length>18?q.slice(0,18)+'…':q)+'’ 안내로'};
+   else cur={deep:'',q:'',cat:'',lbl:'처음 화면으로'};
+   RS.push(cur);RET=cur;openDeep(id);render();window.scrollTo(0,0)}
+ function goBack(){var r=RS.pop();RET=RS.length?RS[RS.length-1]:null;if(!r){goHome();return}
+   if(r.deep&&IDMAP[r.deep]){openDeep(r.deep)}
+   else{DEEP=null;Q.value=r.q||'';LISTQ=r.q||'';OPEN={};if(r.cat){OPEN={};VIEW='cat';CAT=r.cat}else if(!Q.value){OPEN={};VIEW='home'}}
+   render();window.scrollTo(0,0)}
+ /* 최근 본 안내(이 기기에만 저장돼요) */
+ var RECENT=[];try{RECENT=JSON.parse(localStorage.getItem('phd_recent')||'[]');if(!Array.isArray(RECENT))RECENT=[]}catch(x){RECENT=[]}
+ RECENT=RECENT.filter(function(x){return typeof x==='string'&&/^[ef]-\w+$/.test(x)}).slice(0,8);
+ function saveRecent(){try{localStorage.setItem('phd_recent',JSON.stringify(RECENT))}catch(x){}}
+ function noteRecent(id){if(!id)return;RECENT=[id].concat(RECENT.filter(function(x){return x!==id})).slice(0,8);saveRecent()}
+ function stableOf(key){var r='';IDX.forEach(function(it){if(it.k+it.i===key)r=it.id});return r}
+ function itemById(id){var k=IDMAP[id],r=null;if(!k)return null;IDX.forEach(function(it){if(it.k+it.i===k)r=it});return r}
+ function rowHtml(id){var it=itemById(id);if(!it)return '';return '<div class="card hit"><button type="button" data-go="'+E(id)+'">'+(it.k==='e'?'<span class="code">'+E(it.code)+'</span>':'<span class="cat">'+E(FAQ[it.i].cat)+'</span>')+'<span class="ht">'+E(it.title.replace(/\n/g,' '))+'</span><span class="arr">›</span></button></div>'}
+ function recentHtml(){var items=[];RECENT.forEach(function(id){if(IDMAP[id]&&items.length<5)items.push(id)});if(!items.length)return '';
+   return '<div class="h2r"><h2>최근 본 안내</h2><button type="button" class="lnk" data-rclear="1">지우기</button></div><div class="recentlist">'+items.map(rowHtml).join('')+'</div>'}
+ var CATORDER=['신분증스캐너','문서스캐너','로그인·계정','세일즈올','결제'],SALESCAT='세일즈올';
+  function catList(){var order=[],cnt={};FAQ.forEach(function(f){if(!(f.cat in cnt)){cnt[f.cat]=0;order.push(f.cat)}cnt[f.cat]++});var names=[ERRCAT];CATORDER.forEach(function(n){if(n!==ERRCAT&&(n in cnt))names.push(n)});order.forEach(function(n){if(names.indexOf(n)<0)names.push(n)});return names.map(function(n){return {name:n,n:(n===ERRCAT?ERR.length:0)+(cnt[n]||0)}})}
+ function catsHtml(){var L=catList();return '<section class="categories21"><div class="section-head21"><div><p>전체 안내</p><h2>분류별로 찾기</h2></div><small>필요한 항목을 선택하세요</small></div><div class="cgrid">'+L.map(function(c){return '<button type="button" class="catb" data-cat="'+E(c.name)+'"><span><b>'+E(c.name)+'</b><small>'+c.n+'개</small></span><span class="arr" aria-hidden="true">›</span></button>'}).join('')+'</div></section>'}
+  function catView(){var ids=[];if(CAT===ERRCAT)ERR.forEach(function(e){ids.push(e.id)});FAQ.forEach(function(f){if(f.cat===CAT)ids.push(f.id)});
+   M.innerHTML='<h2>'+E(CAT)+' ('+ids.length+')</h2>'+(CAT===SALESCAT?'<div class="note"><b>세일즈올 상세 문의는 ITSM 시스템으로 해 주세요.</b><br>이 도우미에는 일부 안내만 있어요.</div>':'')+(ids.length?ids.map(rowHtml).join(''):'<div class="card empty">이 분류에는 지금 안내가 없어요.</div>')}
+ function openDeep(a){var k=IDMAP[a];if(!k)return false;var o=k.charAt(0)==='e'?ERR[+k.slice(1)]:FAQ[+k.slice(1)];DEEP=a;OPEN[k]=true;Q.value=k.charAt(0)==='e'?o.code.split('/')[0]:o.q;PENDA='';noteRecent(a);return true}
+
+ /* ---------- 안내 자료(content.json) 불러오기 ---------- */
+ var CSIG=null;
+ function pr(x,n){return typeof x==='string'&&x.length<=n?x:''}
+   function okStr(x){return typeof x==='string'&&x.length>0&&x.length<4000}
+ function validContent(j){try{
+   if(!j||typeof j!=='object'||!Array.isArray(j.err)||!Array.isArray(j.faq)||!j.contacts||typeof j.contacts!=='object')return null;
+   if(j.err.length>300||j.faq.length>500)return null;var seen={},ct={},k;
+   for(k in j.contacts){var c=j.contacts[k];if(!c||!okStr(c.name)||!okStr(c.tel)||!/^[0-9\-+ ]{7,20}$/.test(c.tel))return null;ct[k]={name:c.name,tel:c.tel,hours:typeof c.hours==='string'?c.hours:'',for:typeof c.for==='string'?c.for:''}}
+   if(!ct.remote||!ct.help)return null;
+   var err=[],faq=[];
+   for(var i=0;i<j.err.length;i++){var e=j.err[i];if(!e||!/^e-[\w]+$/.test(e.id||'')||seen[e.id]||!okStr(e.code)||!okStr(e.title)||!Array.isArray(e.steps)||!e.steps.length||!e.steps.every(okStr))return null;seen[e.id]=1;err.push({id:e.id,code:e.code,title:e.title,steps:e.steps.slice(),contact:(typeof e.contact==='string'&&ct[e.contact])?e.contact:'',eta:pr(e.eta,40),need:pr(e.need,60),say:pr(e.say,200),added:(typeof e.added==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(e.added))?e.added:''})}
+   for(i=0;i<j.faq.length;i++){var f=j.faq[i];if(!f||!/^f-[\w]+$/.test(f.id||'')||seen[f.id]||!okStr(f.cat)||!okStr(f.q)||!okStr(f.a))return null;seen[f.id]=1;faq.push({id:f.id,cat:f.cat,q:f.q,a:f.a,eta:pr(f.eta,40),need:pr(f.need,60),say:pr(f.say,200),added:(typeof f.added==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(f.added))?f.added:''})}
+   var lk=[];(Array.isArray(j.links)?j.links:[]).slice(0,30).forEach(function(l){if(!l||!/^l-\w+$/.test(l.id||'')||!okStr(l.name))return;var u=(typeof l.url==='string'&&/^https:\/\/[\w.\-]+(:\d{2,5})?(\/[\w\-.\/?=&%#~+]*)?$/.test(l.url))?l.url:'',cc=(typeof l.contact==='string'&&ct[l.contact])?l.contact:'',gg=/^[ef]-\w+$/.test(l.go||'')?l.go:'';if(!u&&!cc&&!gg)return;lk.push({id:l.id,grp:pr(l.grp,20),name:l.name,desc:pr(l.desc,200),path:pr(l.path,200),url:u,contact:cc,go:gg})});
+     var al=[];(Array.isArray(j.alias)?j.alias:[]).slice(0,200).forEach(function(a){if(a&&Array.isArray(a.say)&&Array.isArray(a.to)){var sy=a.say.filter(okStr).slice(0,30),to=a.to.filter(okStr).slice(0,20);if(sy.length&&to.length)al.push({say:sy,to:to})}});
+   var sch=null;if(j.schedule!==undefined){var ps=parseSchedule(j.schedule);if(!ps)return null;sch={open:ps.open,close:ps.close,lunchStart:ps.lunchStart,lunchEnd:ps.lunchEnd,holidays:ps.list}}
+   return {links:lk,rev:+j.rev||0,asof:typeof j.asof==='string'?j.asof:'',contacts:ct,err:err,faq:faq,alias:al,schedule:sch}}catch(x){return null}}
+ function loadContent(){if(!window.fetch||!isWeb())return;
+   fetch('content.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){var D=validContent(JSON.parse(t));if(!D)return;markLoaded();if(CSIG===null){var v0=validContent(DATA);CSIG=v0?JSON.stringify(v0):''}var sg=JSON.stringify(D);if(sg===CSIG)return;CSIG=sg;var old={};IDX.forEach(function(it){old[it.k+it.i]=it.id});applyContent(D);var rm=function(m){var n={};Object.keys(m).forEach(function(k){if(old[k]){if(IDMAP[old[k]])n[IDMAP[old[k]]]=m[k]}else n[k]=m[k]});return n};OPEN=rm(OPEN);CHK=rm(CHK);DONE=rm(DONE);SHOWCALL=rm(SHOWCALL);if(PENDA){openDeep(PENDA)}render()}).catch(function(){})}
+ var LASTR=0;
+ function loadAll(){LASTR=(window.performance&&performance.now)?performance.now():0;loadContent();loadNotices();loadPhotos();loadTop();checkVersion()}
+ document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible')return;var n=(window.performance&&performance.now)?performance.now():0;if(n-LASTR>10000){loadAll();render()}else render()});
+     /* v36 : 검색 결과가 없을 때 신규 오류 제보 — GoatCounter 이벤트(report-문구)로 기록 · 별도 서버·양식 없음 */
+     var RPT={},RPTD='',RPTMSG='전달되었습니다. 다음 업데이트에 참고할게요!';
+     function reportBox(q){if(!isWeb())return '';var k=sqTerm(q),sent=RPT[k];
+       return '<div class="rpt"><b>찾는 오류가 없나요?</b><div class="ft" style="margin:2px 0 0;font-size:.9em">화면에 뜬 문구나 오류번호만 남겨 주세요. 고객 이름·전화번호 같은 개인정보는 적지 말아 주세요.</div>'
+         +'<form data-rpt="'+E(k)+'" autocomplete="off"><input type="text" name="msg" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder="예: 512 / 연결이 끊어졌습니다" aria-label="화면에 뜬 문구나 오류번호" value="'+E(sent?sent:RPTD)+'"'+(sent?' disabled':'')+'><button type="submit" class="btn primary"'+(sent?' disabled':'')+'>'+(sent?'보냄':'보내기')+'</button></form>'
+         +'<div class="ft'+(sent?' thx':'')+'" data-rptmsg="1" aria-live="polite" style="margin:6px 0 0;font-size:.86em">'+(sent?E(RPTMSG):'')+'</div></div>'}
+     function rptSend(name){try{if(window.goatcounter&&typeof window.goatcounter.count==='function'){window.goatcounter.count({path:name,title:name,event:true});return}}catch(x){}try{statPixel(name)}catch(x){}}
+     M.addEventListener('input',function(e){var t=e.target;if(t&&t.name==='msg'&&t.closest&&t.closest('.rpt'))RPTD=t.value});
+     M.addEventListener('change',function(e){var t=e.target;if(!t||!t.dataset||!t.dataset.chk)return;var k=t.dataset.ck2;if(!CHK[k])CHK[k]={};CHK[k][t.dataset.chk]=t.checked;var bx=t.closest('.chk'),st=bx&&bx.querySelector('.sumtxt');if(st)st.textContent=sumText(k)});
+     M.addEventListener('submit',function(e){var f=e.target;if(!f||!f.hasAttribute||!f.hasAttribute('data-rpt'))return;e.preventDefault();
+       var k=f.getAttribute('data-rpt'),inp=f.querySelector('input[name=msg]'),msg=f.parentNode.querySelector('[data-rptmsg]'),b=f.querySelector('button');
+       if(RPT[k]){if(msg){msg.textContent=RPTMSG;msg.className='ft thx'}return}
+       var clean=cleanTag(inp.value).trim().slice(0,40).trim();
+       if(clean.length<2){if(msg)msg.textContent='화면에 뜬 문구나 오류번호를 두 글자 이상 적어 주세요.';inp.focus();return}
+       rptSend('report-'+clean);RPT[k]=clean;RPTD='';inp.value=clean;inp.disabled=true;if(b){b.disabled=true;b.textContent='보냄'}if(msg){msg.textContent=RPTMSG;msg.className='ft thx'}});
+ /* ---------- 화면 ---------- */
+ 
+   /* ---------- v33 : 자주 찾는 오류 · 예상 소요 시간/응대 멘트 · 문의용 요약 · 링크 모음 ---------- */
+   function keyOf(id){id=String(id||'');if(/^[ef]\d+$/.test(id))return id;return IDMAP[id]||''}
+   function objOf(key){return key.charAt(0)==='e'?ERR[+key.slice(1)]:FAQ[+key.slice(1)]}
+   function isGuidedErr(o){return !!o&&(o.id==='e-110'||o.id==='e-116'||o.id==='e-120'||o.id==='e-130')}
+   function hotHtml(){var L=HOT.filter(function(x){return IDMAP[x.id]});if(!L.length)return '';
+     return '<section class="hotbox" aria-labelledby="hotT"><h2 id="hotT">자주 찾는 오류 TOP '+L.length+'</h2><div class="hotrow">'+L.map(function(x){return '<button type="button" class="hot" data-hot="'+E(x.id)+'"><b>'+E(x.c)+'</b><span>'+E(x.t)+'</span></button>'}).join('')+'</div></section>'}
+   function prepHtml(e){if(!e||(!e.eta&&!e.say))return '';
+     return '<div class="prep">'+(e.eta?'<span class="eta">⏱️ '+E(e.eta)+(e.need?' · '+E(e.need):'')+'</span>':'')+(e.say?'<div class="say"><small>손님께 이렇게 말씀해 보세요</small>“'+E(e.say)+'”</div>':'')+'</div>'}
+   function stepCount(key){var o=objOf(key);if(!o)return 0;var n=0;
+     if(key.charAt(0)==='e'){o.steps.forEach(function(s){if(linkOf(s))return;if(/^(먼저 해보기|계속 안 될 때|필요한 경우)\s*:/.test(s))return;if(/^(경로|조치|참고)\s*:/.test(s))return;n++});return Math.min(n,8)}
+     var st=0,num=0;String(o.a).split('\n').forEach(function(l){l=l.trim();if(/^\d+단계\s*·/.test(l))st++;else if(/^\d+[.)]\s/.test(l))num++});
+     return Math.min(st>=2?st:(num>=2?num:0),8)}
+   function progTxt(n,det){return (n===1?'1단계':'1~'+n+'단계')+' 완료'+(det&&det.length?'('+det.join(' · ')+')':'')}
+   function sumText(key){var o=objOf(key);if(!o)return '';var k=key.charAt(0),t=String(k==='e'?o.title:o.q).replace(/\s+/g,' ');if(t.length>45)t=t.slice(0,45)+'…';
+     var head=k==='e'?'오류: '+o.code+' ('+t+')':'안내: '+t,prog='';
+     if(k==='e'&&isGuidedErr(o)){var s=flowState(o.id),n=0,det=[];
+       if(hasAct(s,'power')){n=1;det.push('전원 재연결')}if(hasAct(s,'final')){n=2;det.push('ICT 마켓 최종테스트')}if(o.id==='e-130'&&hasAct(s,'code')){n=3;det.push('사전승낙코드 확인')}
+       prog=n?progTxt(n,det):'확인한 조치 없음';
+       if(o.id==='e-130'&&s.carrier)prog+=' · 다른 통신사: '+({all:'다른 통신사도 안 됨',only:'판매마당에서만 안 됨',unknown:'확인 못 함'}[s.carrier]||'')}
+     else{var tot=stepCount(key),n2=PROG[key]||0;prog=tot?(n2?progTxt(n2):'확인한 조치 없음'):'해당 없음(단계가 없는 안내)'}
+     var cd=chkDone(key);
+       return '[판매마당 도우미 문의] '+head+' / 진행 단계: '+prog+' / 마지막 확인: '+(cd.length?cd.join(' · '):'안 함')+' / 상태: 미해결 / 판매점명(P코드): '}
+     /* v35 : 연락 전 마지막 3줄 자가체크 */
+     var CHK={},CHKL={scan:[['usb','USB 재연결'],['boot','PC 재부팅'],['one','포털 1개만 실행']],web:[['brw','브라우저 모두 닫고 다시 열기'],['boot','PC 재부팅'],['one','포털 1개만 실행']]};
+     function chkKind(key){var o=objOf(key);if(!o||key.charAt(0)==='e')return 'scan';return (o.cat==='신분증스캐너'||o.cat==='문서스캐너')?'scan':'web'}
+     function chkDone(key){var c=CHK[key]||{};return CHKL[chkKind(key)].filter(function(x){return c[x[0]]}).map(function(x){return x[1]})}
+   function sumBlock(id,next){var key=keyOf(id);if(!key||!objOf(key))return '';var o=objOf(key),tot=(key.charAt(0)==='e'&&isGuidedErr(o))?0:stepCount(key),i,c=CHK[key]||{},
+       h='<div class="chk" data-chkbox="'+key+'"><b>'+(next?'연락하기 전에 마지막으로 확인해 주세요':'확인한 조치 · 문의용 요약')+'</b><div class="ft" style="margin:2px 0 4px;font-size:.9em">해 본 것에 체크해 주세요. 체크한 내용이 아래 요약에 들어가요.</div>';
+     CHKL[chkKind(key)].forEach(function(x){h+='<label><input type="checkbox" data-chk="'+x[0]+'" data-ck2="'+key+'"'+(c[x[0]]?' checked':'')+'>'+E(x[1])+'</label>'});
+     if(tot>=2){var cur=PROG[key]||0;h+='<div class="ft" style="margin:8px 0 6px"><b>안내는 어디까지 해보셨나요?</b></div><div class="symopts">';for(i=1;i<=tot;i++)h+='<button type="button" data-prog="'+i+'" data-pk="'+key+'" class="'+(cur===i?'sel':'')+'" aria-pressed="'+(cur===i?'true':'false')+'">'+i+'단계까지</button>';h+='</div>'}
+     h+='<div class="sumtxt">'+E(sumText(key))+'</div><button type="button" class="btn primary cpbig" data-sumcp="'+key+'">📋 오류명 + 확인한 조치 복사</button><div class="ft" style="margin:6px 0 0;font-size:.84em;color:var(--mut)">원격지원·전화 상담 때 붙여넣으면 바로 전달돼요. 판매점명(P코드)은 직접 적어 주세요.</div>';
+     if(next)h+='<div class="fb" style="margin-top:10px">'+next+'</div>';
+     return h+'</div>'}
+   function copyTo(text,cb){var ok=false;try{var a=document.createElement('textarea');a.value=text;a.style.cssText='position:fixed;left:-9999px;top:0';document.body.appendChild(a);a.select();ok=document.execCommand('copy');a.remove()}catch(x){}
+     if(ok){cb(true);return}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){cb(true)},function(){cb(false)})}else cb(false)}
+   function linkCard(){if(!LINKS.length)return '';return '<button type="button" class="linkcard" data-lkopen="1"><span><b>자주 쓰는 링크 · 설치 파일</b><small>판매마당 · ICT 마켓 · 드라이버 · Agent · 원격지원</small></span><strong aria-hidden="true">›</strong></button>'}
+   function lkOne(l){if(l.contact&&!l.url&&CT[l.contact])return callBoxes([l.contact]);
+     return '<div class="card lk"><b>'+E(l.name)+'</b>'+(l.desc?'<div class="ft" style="margin:4px 0 0">'+E(l.desc)+'</div>':'')+(l.path?'<div class="lkpath">'+E(l.path)+'</div>':'')+'<div class="fb">'+(l.url?'<a class="btn primary" href="'+E(l.url)+'" target="_blank" rel="noopener noreferrer" data-lk="'+E(l.id)+'">열기 ↗</a>':'')+(l.go&&IDMAP[l.go]?'<button type="button" class="btn nav" data-go="'+E(l.go)+'">설치·사용 방법 보기</button>':'')+'</div></div>'}
+   function linksView(){var grp={},order=[];LINKS.forEach(function(l){var g=l.grp||'기타';if(!grp[g]){grp[g]=[];order.push(g)}grp[g].push(l)});
+     var h='<div class="fb dvback"><button type="button" class="btn bk" data-gohome="1">← 처음 화면으로</button></div><h2>자주 쓰는 링크 · 설치 파일</h2>';
+     if(navigator.onLine===false)h+='<div class="note">지금은 인터넷에 연결돼 있지 않아요. 연결된 뒤에 링크를 눌러 주세요.</div>';
+     h+='<div class="note">설치 파일은 아래 공식 경로에서만 내려받아 주세요. 출처가 확실하지 않으면 설치하지 말고 판매마당 원격지원에 확인해 주세요.</div>';
+     if(!LINKS.length)h+='<div class="card empty">등록된 링크가 없어요.</div>';
+     order.forEach(function(g){h+='<h2>'+E(g)+'</h2>'+grp[g].map(lkOne).join('')});
+     h+='<div class="fb" style="margin-top:10px"><button type="button" class="btn nav" data-ct="1">연락처 전체 보기</button></div>';M.innerHTML=h}
+
+   /* ---------- v34 : 첫 화면 슬림화 — 카테고리는 기본 접힘, 펼치면 2열 작은 칩 ---------- */
+   var CATOPEN=false;
+   var QCATS=[['ID','신분증스캐너','신분증스캐너','인식 · 장비등록 · 오류번호'],['DOC','문서스캐너','문서스캐너','일반서식 · 스캔창 · 인식'],['LOGIN','로그인','로그인 · 계정','인증문자 · 비밀번호 · 접속'],['SALE','세일즈올','세일즈올','접속 · 화면 · 처리 오류'],['PAY','결제','결제','결제 진행 · 오류 안내']];
+   function catFold(){
+     return '<section class="cfold" aria-label="카테고리"><button type="button" class="catt" data-catt="1" aria-expanded="'+(CATOPEN?'true':'false')+'" aria-controls="catpanel"><span><b>카테고리별로 찾아보기</b><small>검색이나 자주 찾는 오류로 못 찾으셨다면 눌러 보세요</small></span><strong aria-hidden="true">'+(CATOPEN?'▴':'▾')+'</strong></button>'
+       +'<div id="catpanel" class="cchips"'+(CATOPEN?'':' hidden')+'>'+QCATS.map(function(c){return '<button type="button" class="cchip" data-s="'+E(c[1])+'" data-cid="'+c[0]+'"><span class="cico">'+c[0]+'</span><span class="cnm"><b>'+E(c[2])+'</b><small>'+E(c[3])+'</small></span></button>'}).join('')+'</div></section>'}
+function home(){
+   var h='';
+   if(NSTATE==='ok'&&NOTICE.length){
+     h+='<h2>지금 안내 중인 점검·공지</h2>';
+     var un=unreadN();if(un>0)h+='<div class="unrow"><span>안 읽은 공지 <b>'+un+'건</b></span><button type="button" data-readall="1">모두 읽음으로 표시</button></div>';
+     NOTICE.forEach(function(n){var o=OPEN[n.id],ur=isUnread(n);h+='<div class="card notice'+(n.type==='점검'?'':' info')+(ur?' unr':'')+'"><button type="button" class="nrow" data-n="'+E(n.id)+'"><span class="nt">'+(ur?'<span class="udot" role="img" aria-label="안 읽음"></span>':'')+'<span class="tag'+(n.type==='점검'?'':' info')+'">'+E(n.type||'안내')+'</span>'+newTag(n.date)+'<small>'+E(n.when)+'</small></span><b>'+E(n.title)+'</b><small>'+E(n.sum)+'</small></button>'+(o?'<div class="nbody">'+E(n.body).replace(/\n/g,'<br>')+'</div>':'')+'</div>'});
+   }
+   if(!csStatus().open)h+='<div class="offbar" role="status">🕐 지금은 전화 연결이 어렵습니다. 아래 자주 찾는 오류로 먼저 해결해 보세요.</div>';
+ h+=hotHtml();var tl=TOP||DATA.top||[];
+   h+=recentHtml();
+   h+='<section class="scanner-start" aria-labelledby="scannerStartTitle"><p>스캐너가 작동하지 않나요?</p><div class="scanner-choices"><button type="button" data-go="f-27"><span><b id="scannerStartTitle">신분증스캐너 최종테스트 하기</b><small>ICT 마켓 최종테스트 후 오류번호 확인</small></span><strong>›</strong></button><button type="button" data-go="f-42"><span><b>일반서식문서 스캐너 점검하기</b><small>일반서식문서 스캔 문제 해결</small></span><strong>›</strong></button></div></section>';
+   h+=catFold()+fsCard();
+   M.innerHTML=h}
+  function symptomFinder(){
+    var h='<div class="card sym"><h3>증상으로 찾아볼까요?</h3><div class="ft" style="margin:0">아는 것만 골라 주세요. 복사하거나 붙여넣을 필요가 없어요.</div>';
+    function group(k,title,opts){h+='<div class="symgroup"><strong>'+title+'</strong><div class="symopts">';opts.forEach(function(o){h+='<button type="button" data-symk="'+k+'" data-symv="'+o[0]+'" class="'+(SYM[k]===o[0]?'sel':'')+'">'+o[1]+'</button>'});h+='</div></div>'}
+    group('device','어디에서 문제가 있나요?',[['id','신분증스캐너'],['general','문서스캐너'],['login','로그인']]);
+    group('symptom','어떤 증상인가요?',[['message','오류 문구가 있어요'],['window','창이 안 열려요'],['detect','스캐너가 안 잡혀요']]);
+    if(SYM.device==='id')group('carrier','다른 통신사에서도 안 되나요?',[['all','다른 통신사도 안 돼요'],['only','판매마당에서만 안 돼요'],['unknown','확인 못 했어요']]);
+    var ids=[];
+    if(SYM.device==='login')ids=SYM.symptom==='window'?['f-35','f-23']:['f-09','f-24'];
+    if(SYM.device==='general')ids=SYM.symptom==='detect'?['f-42','f-01','f-21']:['f-21','f-42','f-15'];
+    if(SYM.device==='id'){
+      if(SYM.carrier==='only')ids=['f-31','e-130','e-243'];
+      else if(SYM.symptom==='message')ids=['e-120','e-130','e-133','f-27'];
+      else ids=['e-120','f-29','f-27','e-188'];
+    }
+    ids=ids.filter(function(id,i){return IDMAP[id]&&ids.indexOf(id)===i});
+    if(ids.length)h+='<div class="symgroup"><strong>이 안내부터 확인해 보세요</strong>'+ids.map(rowHtml).join('')+'</div>';
+    return h+'</div>'
+  }
+  function flowState(id){if(!FLOW[id])FLOW[id]={actions:[],stage:0,carrier:''};return FLOW[id]}
+  function hasAct(s,a){return s.actions.indexOf(a)>=0}
+  function actionLabel(a){return {power:'전원 재연결',final:'ICT 마켓 최종테스트',code:'사전승낙코드 동일 여부 확인'}[a]||a}
+  function callScript(e,s){var acts=s.actions.map(actionLabel),tail=s.carrier==='only'?' 다른 통신사에서는 되고 판매마당에서만 안 됩니다.':(s.carrier==='all'?' 다른 통신사에서도 같은 문제가 납니다.':'');var msg=e.code+'번 오류가 나고, '+(acts.length?acts.join(' · ')+'까지 진행했지만 해결되지 않았습니다.':'안내를 확인했지만 해결되지 않았습니다.')+tail;return '<div class="callscript"><b>전화하실 때 이렇게 말씀해 주세요</b><p>“'+E(msg)+'”</p></div>'}
+  function guidedHtml(e,key,photos){var s=flowState(e.id),is130=e.id==='e-130',common=(e.id==='e-110'||e.id==='e-116'||e.id==='e-120'),h='<div class="card flow"><h3>현재 해야 할 조치</h3>';if(s.stage===1)return h+'<p class="thx">해결되셨다니 다행이에요. 감사합니다.</p></div>';
+     function doneBtn(a){return '<div class="flowchoice next-actions"><button type="button" data-act="'+a+'" data-flowid="'+e.id+'">이 조치를 했어요</button></div>'}
+     var p=hasAct(s,'power'),f=hasAct(s,'final');
+     if(common)h+='<div class="go"><button type="button" class="btn nav" data-go="f-43">110·116·120 공통 해결 순서 보기</button></div>';
+     h+='<div class="flowstep '+(p?'done':'current')+'"><span class="num">'+(p?'✓':'1')+'</span><div><p><b>전원을 다시 연결해 주세요.</b><br>신분증스캐너 뒷면의 전원선을 뺐다가 5초 뒤 다시 꽂아 주세요.</p>'+(!p?doneBtn('power'):'')+'</div></div>';
+     if(p&&!f&&s.stage<2)h+='<div class="flowchoice final-choice"><button type="button" data-flow="solved" data-flowid="'+e.id+'">해결됐어요</button><button type="button" data-flow="still" data-flowid="'+e.id+'">아직 안 돼요</button></div>';
+     if(s.stage>=2||f)h+='<div class="flowstep '+(f?'done':'current')+'"><span class="num">'+(f?'✓':'2')+'</span><div><p><b>신분증스캐너 최종테스트를 진행해 주세요.</b><br>ICT 마켓에서 최종테스트를 하고, 나온 오류 문구는 이 도우미에서 다시 검색해 주세요.</p><div class="flowchoice"><button type="button" data-go="f-27">최종테스트 방법 보기</button>'+(!f?'<button type="button" data-act="final" data-flowid="'+e.id+'">최종테스트를 했어요</button>':'')+'</div></div></div>';
+     if(f&&(e.id==='e-110'||e.id==='e-116'))h+='<div class="sub" style="margin-left:0"><b>오류별 추가 확인</b><br>USB 케이블 연결 상태, 통신사 포털을 하나만 실행했는지, PC 변경·포맷 뒤 프로그램을 다시 설치했는지 확인해 주세요.</div><div class="go"><button type="button" class="btn nav" data-go="f-28">PC 변경·포맷 후 재설치 방법 보기</button></div>';
+     if(f&&e.id==='e-120')h+='<div class="sub" style="margin-left:0"><b>120 오류 추가 확인</b><br>다른 통신사에서는 정상인데 판매마당에서만 안 되면 사전승낙코드를 확인해 주세요.</div><div class="go"><button type="button" class="btn nav" data-go="f-31">사전승낙코드 확인 방법 보기</button></div>';
+     if(f&&is130){h+='<div class="flowstep current"><span class="num">3</span><div><p><b>다른 통신사에서도 같은지 확인해 주세요.</b></p><div class="flowchoice"><button type="button" data-carrier="all" data-flowid="'+e.id+'" class="'+(s.carrier==='all'?'sel':'')+'">다른 통신사도 안 돼요</button><button type="button" data-carrier="only" data-flowid="'+e.id+'" class="'+(s.carrier==='only'?'sel':'')+'">판매마당에서만 안 돼요</button><button type="button" data-carrier="unknown" data-flowid="'+e.id+'" class="'+(s.carrier==='unknown'?'sel':'')+'">확인 못 했어요</button></div>';
+       if(s.carrier==='only')h+='<div class="go"><button type="button" class="btn nav" data-go="f-31">사전승낙코드 확인 방법 보기</button></div>'+(!hasAct(s,'code')?'<div class="flowchoice"><button type="button" data-act="code" data-flowid="'+e.id+'">사전승낙코드를 확인했어요</button></div>':'');h+='</div></div>'}
+     if(photos)h+=photos;
+     var ready=f&&(!is130||!!s.carrier);
+     if(ready&&s.stage<4)h+='<div class="flowchoice final-choice"><button type="button" data-flow="solved" data-flowid="'+e.id+'">해결됐어요</button><button type="button" data-flow="contact" data-flowid="'+e.id+'">해봤는데 안 돼요</button></div>';
+     if(ready&&s.stage===4)h+='<h3 class="last-step">연락하기 전에 마지막 확인</h3>'+sumBlock(e.id,'<button type="button" class="btn secondary" data-flow="callnow" data-flowid="'+e.id+'">그래도 안 돼요 · 연락처 보기</button>');
+     if(ready&&s.stage>=5)h+='<h3 class="last-step">문의처 선택</h3><p class="ft">신분증스캐너 장애 접수·고장 신고 해제·A/S는 별도 헬프데스크로, 화면을 함께 봐야 하면 판매마당 원격지원으로, 말로 안내받으면 되는 문의는 판매마당 전화 상담으로 연락해 주세요.</p>'+callScript(e,s)+offBox()+callBoxes(pickCalls(e.contact))+sumBlock(e.id);
+     return h+'</div>'
+   }
+    function ansBlock(it,id,e){var g=(it.k==='e'&&(e.id==='e-110'||e.id==='e-116'||e.id==='e-120'||e.id==='e-130'));return '<div class="ans">'+prepHtml(e)+(g?'':'<p class="greet">'+E(it.k==='e'?greetErr(e):greetFaq(e))+'</p>')+(g?guidedHtml(e,id,photoHtml(it)):(it.k==='e'?stepsHtml(e.steps):faqBody(e.a))+photoHtml(it)+salesNote(it)+'<p class="ft" style="margin:0">이렇게 해도 안 되면 아래 [해봤는데 안 돼요]를 눌러 주세요.'+(isSales(id)?'':' 도와 드릴게요.')+'</p>'+feedback(id,e.contact))+shareBtn(id)+'</div>'}
+ function detailView(a){var it=itemById(a||DEEP);if(!it)return false;var id=it.k+it.i,e=it.k==='e'?ERR[it.i]:FAQ[it.i],h='',rt=RS.length?RS[RS.length-1]:null;
+   h+='<div class="fb dvback">'+(rt?'<button type="button" class="btn bk" data-back="1">← '+E(rt.lbl)+' 돌아가기</button>':'<button type="button" class="btn bk" data-gohome="1">← 처음 화면으로</button>')+'</div>';
+   h+='<div class="card hit dv"><div class="dvh">'+(it.k==='e'?'<span class="code">'+E(it.code)+'</span>':'<span class="cat">'+E(FAQ[it.i].cat)+'</span>')+'<span class="ht">'+E(it.title.replace(/\n/g,' '))+newTag(addedOf(e))+'</span></div>'+ansBlock(it,id,e)+'</div>';
+   h+='<div class="dvmore"><button type="button" class="btn secondary" data-dmore="1">비슷한 안내 더 찾아보기</button></div>';
+   M.innerHTML=h;noteRecent(it.id);logEv('open','',it.id);return true}
+ function exactErr(q){var s=String(q||'').trim().toLowerCase();if(!s)return '';var m=IDX.filter(function(it){return it.k==='e'&&String(it.code).toLowerCase().split('/').map(function(x){return x.trim()}).indexOf(s)>=0});return m.length===1?m[0].id:''}
+ function results(q){
+   CURAUTO='';
+   if(DEEP&&IDMAP[DEEP]&&detailView())return;
+   if(!DEEP&&q!==LISTQ){var ex=exactErr(q);if(ex&&detailView(ex)){CURAUTO=ex;schedSearch(sqTerm(q),true);return}}
+   var R=search(q),ck=ctKeys(q),qh=R.q2||q;var h='';
+   if(false&&RET&&DEEP&&RET.lbl){h+='<div class="fb" style="margin:0 0 10px"><button type="button" class="btn bk" data-back="1">← '+E(RET.lbl)+' 돌아가기</button></div>'}
+   if(DEEP&&IDMAP[DEEP]){var dk=IDMAP[DEEP];if(!R.some(function(r){return r.it.k+r.it.i===dk})){IDX.forEach(function(it){if(it.k+it.i===dk)R.unshift({it:it,s:999})})}}
+   if(ck.length){h+='<h2>연락처</h2>'+callBoxes(ck)+'<div class="fb" style="margin:4px 0 8px"><button type="button" class="btn nav" data-ct="1">연락처 전체 보기</button></div>';if(!R.length){M.innerHTML=h;return}}
+   h+='<h2>'+(ck.length?'관련 안내 ':'검색 결과 ')+(R.length?R.length+'건':'')+'</h2>';
+   if(R.note&&R.note.length)h+='<div class="note">'+R.note.map(function(p){return '‘'+E(p[0])+'’ → ‘'+E(p[1])+'’'}).join(', ')+'(으)로 바꿔서 찾았어요.</div>';
+   if(!R.length){h+='<div class="card empty">찾으시는 안내가 없어요.<br>아래 질문으로 증상을 좁혀 볼게요.</div>'+reportBox(q)+symptomFinder();schedNoHit(q);schedSearch(sqTerm(q),false);M.innerHTML=h;return}
+   var OPD=[];
+   R.forEach(function(r,n){var it=r.it,id=it.k+it.i,o=OPEN[id]||(R.length===1);if(o)OPD.push(id);
+     h+='<div class="card hit"><button type="button" data-h="'+id+'">'+(it.k==='e'?'<span class="code">'+E(it.code)+'</span>':'<span class="cat">'+E(FAQ[it.i].cat)+'</span>')+'<span class="ht">'+hl(it.title.replace(/\n/g,' '),qh)+newTag(addedOf(it.k==='e'?ERR[it.i]:FAQ[it.i]))+'</span><span class="arr">'+(o?'▲':'▼')+'</span></button>';
+     if(o){var e=it.k==='e'?ERR[it.i]:FAQ[it.i];
+       h+=ansBlock(it,id,e)}
+     h+='</div>'});
+   schedOpen(q,OPD);schedSearch(sqTerm(q),true);M.innerHTML=h}
+ function contacts(){var h='<h2>연락처</h2><div class="cl">';Object.keys(CT).forEach(function(k){var c=CT[k];h+='<div class="card"><div><b>'+E(c.name)+'</b><small>'+E(c.for)+(hoursOf(k,c)?' · '+E(hoursOf(k,c)):'')+((k==='remote'||k==='help')?(csStatus().open?' · 지금 운영 중':(csStatus().why==='lunch'?' · 지금은 점심시간':' · 지금은 운영 종료')):'')+'</small></div><a class="tel" data-ck="'+E(k)+'" href="tel:'+E(c.tel.replace(/-/g,''))+'">전화 걸기 <span class="telnum">'+E(c.tel)+'</span></a></div>'});M.innerHTML=h+'</div>'}
+
+ var CTSYN=[[/원격/,['remote']],[/전화|연락|상담|문의|고객센터|콜센터|번호안내|도와|운영시간/,['remote','help']],[/헬프데스크|에이에스|수리|(^|[^a-z])a\/?s([^a-z]|$)/,['scanner']],[/kait|케이아이티/,['kait']],[/모바일신분증|모바일id|1201|잘못된검증/,['mobileid']],[/아이핀/,['niceid']],[/부정가입/,['fraud']],[/보증보험/,['bond']]];
+ function ctKeys(q){var r=String(q||'').toLowerCase(),nq=norm(q),out=[];if(/(변경|바꾸|바꿔)/.test(nq))return out;
+   CTSYN.forEach(function(c){if(c[0].test(r)||c[0].test(nq))c[1].forEach(function(k){if(out.indexOf(k)<0&&CT[k])out.push(k)})});return out}
+ var VIEW='home',SUB=false,CAT='',ERRCAT='신분증스캐너';
+ function render(){try{renderMain()}finally{updUnread();updAsk()}}
+ function renderMain(){var q=Q.value.trim();if(!q){LISTQ='';CURAUTO=''}if(!q&&(VIEW==='home'||VIEW==='res')&&SUB){SUB=false;try{history.go(-1)}catch(x){}}if((q||VIEW==='ct'||VIEW==='gd'||VIEW==='cat'||VIEW==='lk')&&!SUB){SUB=true;try{history.pushState({phd:1},'')}catch(x){}}X.style.display=q?'block':'none';document.querySelector('header').classList.toggle('cp',!!q||VIEW==='ct'||VIEW==='gd'||VIEW==='cat'||VIEW==='lk');if(q){VIEW='res';results(q)}else if(VIEW==='ct')contacts();else if(VIEW==='lk')linksView();else if(VIEW==='gd'){M.innerHTML=guideView()}else if(VIEW==='cat'){catView()}else{VIEW='home';home()}}
+   /* v35 : 입력 중 추천 검색어 (최대 4개) */
+   var SUG=document.createElement('div'),SUGL=[],SUGI=-1;SUG.className='sug';SUG.id='sug';SUG.setAttribute('role','listbox');SUG.setAttribute('aria-label','추천 검색어');SUG.hidden=true;Q.parentNode.appendChild(SUG);
+   Q.setAttribute('aria-autocomplete','list');Q.setAttribute('aria-controls','sug');Q.setAttribute('aria-expanded','false');
+   function sugHide(){SUG.hidden=true;SUG.innerHTML='';SUGL=[];SUGI=-1;Q.setAttribute('aria-expanded','false');Q.removeAttribute('aria-activedescendant')}
+   function sugShow(){var q=Q.value.trim();if(!q||document.activeElement!==Q||CURAUTO||DEEP||VIEW!=='res'){sugHide();return}
+     var R=search(q).slice(0,4);if(!R.length){sugHide();return}
+     SUGL=R.map(function(r){return r.it.id});SUGI=-1;
+     SUG.innerHTML=R.map(function(r,i){var it=r.it;return '<button type="button" role="option" id="sug'+i+'" data-sug="'+E(it.id)+'">'+(it.k==='e'?'<span class="sc">'+E(it.code)+'</span>':'<span class="sc f">'+E(FAQ[it.i].cat)+'</span>')+'<span class="st">'+E(it.title.replace(/\n/g,' '))+'</span></button>'}).join('');
+     SUG.hidden=false;Q.setAttribute('aria-expanded','true')}
+   function sugMove(d){if(SUG.hidden||!SUGL.length)return false;var n=SUGL.length+1;SUGI=((SUGI+1+d)%n+n)%n-1;
+     [].forEach.call(SUG.children,function(b,i){b.classList.toggle('on',i===SUGI);b.setAttribute('aria-selected',i===SUGI?'true':'false')});
+     if(SUGI>=0)Q.setAttribute('aria-activedescendant','sug'+SUGI);else Q.removeAttribute('aria-activedescendant');return true}
+   function sugPick(id){var t=sqTerm(SQ_TYPED||Q.value);sugHide();clearTimeout(SQ_T);if(t.length>=2)sqSend(t,true);
+     var sn='sug-'+String(id).replace(/[^\w-]/g,'');if(!STAT_SENT[sn]){STAT_SENT[sn]=1;statSend(sn)}
+     Q.blur();DEEP=null;RET=null;RS=[];OPEN={};goTo(id)}
+   SUG.addEventListener('pointerdown',function(e){e.preventDefault()});SUG.addEventListener('mousedown',function(e){e.preventDefault()});
+   SUG.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-sug]');if(b)sugPick(b.getAttribute('data-sug'))});
+   Q.addEventListener('focus',sugShow);Q.addEventListener('blur',function(){setTimeout(function(){if(document.activeElement!==Q)sugHide()},150)});
+   Q.addEventListener('keydown',function(e){if(e.key==='ArrowDown'){if(sugMove(1))e.preventDefault()}else if(e.key==='ArrowUp'){if(sugMove(-1))e.preventDefault()}else if(e.key==='Escape'){sugHide()}});
+ Q.addEventListener('input',function(){if(TAGRE.test(Q.value)){var cv=cleanTag(Q.value).replace(/^\s+/,'');Q.value=cv;try{Q.setSelectionRange(cv.length,cv.length)}catch(x){}}SQ_TYPED=Q.value;DEEP=null;RET=null;RS=[];render();sugShow()});
+ Q.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();if(SUGI>=0&&SUGL[SUGI]){sugPick(SUGL[SUGI]);return}sugHide();Q.blur();SQ_TYPED=Q.value;SQ_NOW=true;render();SQ_NOW=false}});
+ document.getElementById('qgo').onclick=function(){sugHide();if(!Q.value.trim()){Q.focus();return}Q.blur();SQ_TYPED=Q.value;SQ_NOW=true;render();SQ_NOW=false;window.scrollTo(0,0)};
+ X.addEventListener('click',function(){DEEP=null;RET=null;RS=[];Q.value='';OPEN={};SHOWCALL={};VIEW='home';render();Q.focus()});
+ function goHome(){clearTimeout(NHT);var back=(SUB?1:0)+(LB.hidden?0:1);DEEP=null;RET=null;RS=[];Q.value='';OPEN={};SHOWCALL={};VIEW='home';LB.hidden=true;LBI.removeAttribute('src');SUB=false;render();window.scrollTo(0,0);if(back>0){try{history.go(-back)}catch(x){}}}
+ window.addEventListener('popstate',function(){if(!LB.hidden){LB.hidden=true;LBI.removeAttribute('src');return}if(!SUB&&VIEW==='home'&&!Q.value.trim())return;SUB=false;goHome()});
+ var gh=document.getElementById('goHome');if(gh)gh.onclick=goHome;document.getElementById('goTitle').onclick=goHome;
+ function openContacts(){DEEP=null;Q.value='';VIEW='ct';render();window.scrollTo(0,0)}
+ var gc=document.getElementById('goCt');if(gc)gc.onclick=openContacts;document.getElementById('goAsk').onclick=openContacts;
+ var gb=document.getElementById('goGd');if(standalone())gb.style.display='none';gb.onclick=function(){Q.value='';VIEW='gd';render();window.scrollTo(0,0)};
+   function openLinks(){DEEP=null;RET=null;RS=[];Q.value='';VIEW='lk';render();window.scrollTo(0,0)}var gl=document.getElementById('goLk');if(gl)gl.onclick=openLinks;
+   M.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lk]');if(!a)return;var nm='link-'+String(a.getAttribute('data-lk')).replace(/[^\w-]/g,'');if(!STAT_SENT[nm]){STAT_SENT[nm]=1;statSend(nm)}});
+ document.getElementById('fz').onclick=function(){FS=(FS+1)%3;saveFS();applyFS();render()};
+ M.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('a.tel,button.copybtn');if(!c)return;
+    var box=c.closest('.call')||c.closest('.card'),nb=box&&box.querySelector('b'),hit=c.closest('.card.hit'),hb=hit&&hit.querySelector('[data-h]');
+    var ck=String(c.getAttribute('data-ck')||'').replace(/[^\w]/g,''),sid=hb?statId(hb.dataset.h):(DEEP?statId(DEEP):'');
+    if(ck){var cn='call-'+(sid||'ct')+'-'+ck;if(!STAT_SENT[cn]){STAT_SENT[cn]=1;statSend(cn)}}});
+ M.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
+   if(t.dataset.symk){SYM[t.dataset.symk]=t.dataset.symv;if(t.dataset.symk==='device'&&t.dataset.symv!=='id')SYM.carrier='';render();return}
+    if(t.dataset.act){var fs=flowState(t.dataset.flowid);if(fs.actions.indexOf(t.dataset.act)<0)fs.actions.push(t.dataset.act);logBtn('step',t.dataset.flowid,t.dataset.act);if(t.dataset.act==='power')fs.stage=0;if(t.dataset.act==='final')fs.stage=3;render();return}
+    if(t.dataset.flow){var ff=flowState(t.dataset.flowid);if(t.dataset.flow==='solved'){DONE[t.dataset.flowid]='ok';ff.stage=1;logEv('solved',Q.value.trim(),t.dataset.flowid)}else if(t.dataset.flow==='still'){ff.stage=2;logBtn('notyet',t.dataset.flowid)}else if(t.dataset.flow==='callnow'){ff.stage=5}else if(t.dataset.flow==='contact'){ff.stage=4;logEv('still',Q.value.trim(),t.dataset.flowid)}render();return}
+    if(t.dataset.carrier){flowState(t.dataset.flowid).carrier=t.dataset.carrier;logBtn('carrier',t.dataset.flowid,t.dataset.carrier);render();return}
+    if(t.dataset.cat!==undefined){CAT=t.dataset.cat;DEEP=null;RET=null;RS=[];Q.value='';OPEN={};VIEW='cat';render();window.scrollTo(0,0);return}
+   if(t.dataset.hot){var hid=t.dataset.hot,hn='hot-'+String(hid).replace(/[^\w-]/g,'');if(!STAT_SENT[hn]){STAT_SENT[hn]=1;statSend(hn)}goTo(hid);return}
+     if(t.dataset.lkopen){openLinks();return}
+     if(t.dataset.prog!==undefined){var pk=t.dataset.pk,pv=+t.dataset.prog||0;PROG[pk]=(PROG[pk]===pv)?0:pv;render();return}
+     if(t.dataset.sumcp){var sk=t.dataset.sumcp,tx=sumText(sk),ob=t.textContent;copyTo(tx,function(ok){t.textContent=ok?'복사했어요 ✓':'복사가 안 돼요';setTimeout(function(){t.textContent=ob},1600)});logBtn('sum',sk);return}
+     if(t.dataset.callnow){SHOWCALL[t.dataset.callnow]=true;render();return}
+     if(t.dataset.rclear){RECENT=[];saveRecent();render();return}
+   if(t.dataset.go){goTo(t.dataset.go);return}
+     if(t.dataset.back){goBack();return}
+       if(t.dataset.gohome){goHome();return}
+       if(t.dataset.dmore){LISTQ=Q.value.trim();OPEN={};DEEP=null;RET=null;RS=[];render();window.scrollTo(0,0);return}
+     if(t.dataset.share){doShare(t);return}
+   if(t.dataset.zoom){openLB(t.dataset.zoom);return}
+   if(t.dataset.fs!==undefined){FS=+t.dataset.fs||0;saveFS();applyFS();render();return}
+   if(t.dataset.ct){Q.value='';VIEW='ct';render();window.scrollTo(0,0);return}
+   if(t.dataset.inst){var dp=DEFER;if(!dp)return;DEFER=null;try{dp.prompt();if(dp.userChoice&&dp.userChoice.then)dp.userChoice.then(function(){render()},function(){render()})}catch(x){}render();return}
+   if(t.dataset.gd){if(t.dataset.gd==='toggle'){GDOPEN=!GDOPEN}else{HIDEGD=true;try{localStorage.setItem('phd_a2hs','1')}catch(x){}}render();return}
+   if(t.dataset.readall){NOTICE.forEach(function(n){SEEN[nkey(n)]=1});saveSeen();render();return}
+    if(t.dataset.n){OPEN[t.dataset.n]=!OPEN[t.dataset.n];if(OPEN[t.dataset.n]){logNotice(t.dataset.n);NOTICE.forEach(function(n){if(n.id===t.dataset.n)markSeen(n)})}render();return}
+   if(t.dataset.catt){CATOPEN=!CATOPEN;if(CATOPEN&&!STAT_SENT['catopen']){STAT_SENT['catopen']=1;statSend('catopen')}render();return}
+     if(t.dataset.s){if(t.dataset.cid){var cn='cat-'+String(t.dataset.cid).replace(/[^\w]/g,'');if(!STAT_SENT[cn]){STAT_SENT[cn]=1;statSend(cn)}}Q.value=t.dataset.s;render();window.scrollTo(0,0);return}
+   if(t.dataset.h){var gk=t.dataset.h,ge=/^e\d+$/.test(gk)?ERR[+gk.slice(1)]:null;if(ge&&(ge.id==='e-110'||ge.id==='e-116'||ge.id==='e-120'||ge.id==='e-130')&&!OPEN[gk]){goTo(stableOf(gk));return}OPEN[t.dataset.h]=!(OPEN[t.dataset.h]||(search(Q.value.trim()).length===1));if(OPEN[t.dataset.h]){logEv('open',Q.value.trim(),itemTitle(t.dataset.h));noteRecent(stableOf(t.dataset.h))}render();return}
+   if(t.dataset.ok){DONE[t.dataset.ok]='ok';logEv('solved',Q.value.trim(),itemTitle(t.dataset.ok));render();return}
+   if(t.dataset.no){SHOWCALL[t.dataset.no]=isSales(t.dataset.no)?true:'chk';logEv('still',Q.value.trim(),itemTitle(t.dataset.no));render();return}
+   if(t.dataset.cp){var v=t.dataset.cp,o=t.textContent,a=document.createElement('textarea');a.value=v;a.style.cssText='position:fixed;left:-9999px';document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy')}catch(x){}a.remove();if(!ok&&navigator.clipboard)navigator.clipboard.writeText(v);t.textContent='복사됨';setTimeout(function(){t.textContent=o},1200)}});
+ var ub=document.getElementById('updatebar');function showUpdate(){if(ub)ub.classList.add('show')}function checkVersion(){if(!isWeb()||!window.fetch)return;fetch('version.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(v){if(v&&v.version&&v.version!==APP_VER)showUpdate()}).catch(function(){})}document.getElementById('refreshApp').onclick=function(){location.reload(true)};var am=document.getElementById('accessMode');if(am)am.textContent=isWeb()?'접속 방식: 웹 주소 (최신 자료를 자동 확인해요)':'접속 방식: 다운로드 HTML (웹 배포본과 자동으로 바뀌지 않아요)';markLoaded();applyFS();vsStart();readLink();render();loadAll();var LASTOPEN=!!csStatus().open;setInterval(function(){updAsk();var o=!!csStatus().open;if(o!==LASTOPEN){LASTOPEN=o;if(VIEW==='home'&&!Q.value.trim()&&document.activeElement!==Q)render()}},60000);
+  if('serviceWorker' in navigator&&isWeb()){navigator.serviceWorker.register('sw.js').then(function(r){r.addEventListener('updatefound',function(){var w=r.installing;if(w)w.addEventListener('statechange',function(){if(w.state==='installed'&&navigator.serviceWorker.controller)showUpdate()})})}).catch(function(){})}
+})();
+</script>
+<script data-goatcounter="https://panmaemadang-helper.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' async src="https://gc.zgo.at/count.js"></script>
+<script src="chatbot.js?v=3" data-content="content.json" data-gc="https://panmaemadang-helper.goatcounter.com/count" defer></script>
+</body>
+</html>

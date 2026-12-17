@@ -1,0 +1,7 @@
+# 판매마당 도우미 v38 — 폴더 그대로 배포 + AI 답변 함수
+[build]
+  publish = "."
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
